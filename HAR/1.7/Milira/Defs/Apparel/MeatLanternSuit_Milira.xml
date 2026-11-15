@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="Apparel_MeatLanternSuit">
+    <defName>Apparel_MeatLanternSuit_Milira</defName>
+    <label>E.G.O.Suit MeatLantern (Milira Race)</label>
+    <description>.</description>
+    <graphicData>
+      <texPath>Anomaly/MeatLantern/Milira/Apparel/Icon</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Anomaly/MeatLantern/Milira/Apparel/MeatLanternSuit</wornGraphicPath>
+    </apparel>
+    <statBases>
+            <WorkToMake>50</WorkToMake>
+    </statBases>
+    <costList>
+      <Apparel_MeatLanternSuit>1</Apparel_MeatLanternSuit>
+    </costList>
+    <recipeMaker>
+        <unfinishedThingDef>LC_UnfinishedApparelEGO</unfinishedThingDef>
+         <recipeUsers>
+        <li>LC_EGOConvertBench</li>
+       </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

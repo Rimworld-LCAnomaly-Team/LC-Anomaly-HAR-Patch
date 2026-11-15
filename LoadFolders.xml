@@ -1,10 +1,17 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <loadFolders>
-	<v1.5>
-		<li>Cont</li>
-		<li>1.5</li>
-		<li IfModActive="Ancot.KiiroRace">HAR/1.5/Kiiro</li>
-		<li IfModActive="ancot.milirarace">HAR/1.5/Milira</li>
-		<li IfModActive="miho.fortifiedoutremer">HAR/1.5/Miho</li>
-    </v1.5>
+  <v1.5>
+    <li>Cont</li>
+    <li>1.5</li>
+    <li IfModActive="Ancot.KiiroRace">HAR/1.5/Kiiro</li>
+    <li IfModActive="ancot.milirarace">HAR/1.5/Milira</li>
+    <li IfModActive="miho.fortifiedoutremer">HAR/1.5/Miho</li>
+  </v1.5>
+  <v1.7>
+    <li>Cont</li>
+    <li>1.7</li>
+    <li IfModActive="Ancot.KiiroRace">HAR/1.7/Kiiro</li>
+    <li IfModActive="ancot.milirarace">HAR/1.7/Milira</li>
+    <li IfModActive="miho.fortifiedoutremer">HAR/1.7/Miho</li>
+  </v1.7>
 </loadFolders>
