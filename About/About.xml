@@ -4,9 +4,8 @@
 	<author>DarthCY</author>
 	<packageId>DarthCY.LC.HAR.Patch</packageId>
 	<supportedVersions>
-		<li>1.5</li>
-	  <li>1.7</li>
-	</supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
 	<description>Add ego suit body support for some races.</description>
 	<url>https://github.com/DarthCY-K/LC-Anomaly-HAR-Patch</url>
 	<modDependencies>
