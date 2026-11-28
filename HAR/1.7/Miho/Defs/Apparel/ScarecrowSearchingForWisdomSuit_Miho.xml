@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="Apparel_ScarecrowSearchingForWisdomSuit">
+    <defName>Apparel_ScarecrowSearchingForWisdomSuit_Miho</defName>
+    <label>E.G.O.Suit ScarecrowSearchingForWisdom (Miho Race)</label>
+    <description>.</description>
+    <graphicData>
+      <texPath>Anomaly/ScarecrowSearchingForWisdom/Miho/Apparel/Icon</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Anomaly/ScarecrowSearchingForWisdom/Miho/Apparel/ScarecrowSearchingForWisdomSuit</wornGraphicPath>
+    </apparel>
+    <statBases>
+      <WorkToMake>50</WorkToMake>
+    </statBases>
+    <costList>
+      <Apparel_ScarecrowSearchingForWisdomSuit>1</Apparel_ScarecrowSearchingForWisdomSuit>
+    </costList>
+    <recipeMaker>
+      <unfinishedThingDef>LC_UnfinishedApparelEGO</unfinishedThingDef>
+      <recipeUsers>
+        <li>LC_EGOConvertBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

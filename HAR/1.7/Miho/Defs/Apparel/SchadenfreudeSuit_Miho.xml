@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="Apparel_SchadenfreudeSuit">
+    <defName>Apparel_SchadenfreudeSuit_Miho</defName>
+    <label>E.G.O.Suit Schadenfreude (Miho Race)</label>
+    <description>.</description>
+    <graphicData>
+      <texPath>Anomaly/Schadenfreude/Miho/Apparel/Icon</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Anomaly/Schadenfreude/Miho/Apparel/SchadenfreudeSuit</wornGraphicPath>
+    </apparel>
+    <statBases>
+      <WorkToMake>50</WorkToMake>
+    </statBases>
+    <costList>
+      <Apparel_SchadenfreudeSuit>1</Apparel_SchadenfreudeSuit>
+    </costList>
+    <recipeMaker>
+      <unfinishedThingDef>LC_UnfinishedApparelEGO</unfinishedThingDef>
+      <recipeUsers>
+        <li>LC_EGOConvertBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

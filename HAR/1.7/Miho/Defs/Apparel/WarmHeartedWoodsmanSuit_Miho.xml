@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="Apparel_WarmHeartedWoodsmanSuit">
+    <defName>Apparel_WarmHeartedWoodsmanSuit_Miho</defName>
+    <label>E.G.O.Suit WarmHeartedWoodsman (Miho Race)</label>
+    <description>.</description>
+    <graphicData>
+      <texPath>Anomaly/WarmHeartedWoodsman/Miho/Apparel/Icon</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Anomaly/WarmHeartedWoodsman/Miho/Apparel/WarmHeartedWoodsmanSuit</wornGraphicPath>
+    </apparel>
+    <statBases>
+      <WorkToMake>50</WorkToMake>
+    </statBases>
+    <costList>
+      <Apparel_WarmHeartedWoodsmanSuit>1</Apparel_WarmHeartedWoodsmanSuit>
+    </costList>
+    <recipeMaker>
+      <unfinishedThingDef>LC_UnfinishedApparelEGO</unfinishedThingDef>
+      <recipeUsers>
+        <li>LC_EGOConvertBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

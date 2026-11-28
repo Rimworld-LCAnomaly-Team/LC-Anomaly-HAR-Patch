@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="Apparel_OneSinSuit">
+    <defName>Apparel_OneSinSuit_Miho</defName>
+    <label>E.G.O.Suit OneSin (Miho Race)</label>
+    <description>.</description>
+    <graphicData>
+      <texPath>Anomaly/OneSin/Miho/Apparel/Icon</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Anomaly/OneSin/Miho/Apparel/OneSinSuit</wornGraphicPath>
+    </apparel>
+    <statBases>
+      <WorkToMake>50</WorkToMake>
+    </statBases>
+    <costList>
+      <Apparel_OneSinSuit>1</Apparel_OneSinSuit>
+    </costList>
+    <recipeMaker>
+      <unfinishedThingDef>LC_UnfinishedApparelEGO</unfinishedThingDef>
+      <recipeUsers>
+        <li>LC_EGOConvertBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

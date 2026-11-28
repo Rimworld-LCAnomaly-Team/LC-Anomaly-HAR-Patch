@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="Apparel_DerFreischutzSuit">
+    <defName>Apparel_DerFreischutzSuit_Miho</defName>
+    <label>E.G.O.Suit DerFreischutz (Miho Race)</label>
+    <description>.</description>
+    <graphicData>
+      <texPath>Anomaly/DerFreischutz/Miho/Apparel/Icon</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Anomaly/DerFreischutz/Miho/Apparel/DerFreischutzSuit</wornGraphicPath>
+    </apparel>
+    <statBases>
+      <WorkToMake>50</WorkToMake>
+    </statBases>
+    <costList>
+      <Apparel_DerFreischutzSuit>1</Apparel_DerFreischutzSuit>
+    </costList>
+    <recipeMaker>
+      <unfinishedThingDef>LC_UnfinishedApparelEGO</unfinishedThingDef>
+      <recipeUsers>
+        <li>LC_EGOConvertBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

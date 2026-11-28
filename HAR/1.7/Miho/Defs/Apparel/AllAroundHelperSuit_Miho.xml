@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="Apparel_AllAroundHelperSuit">
+    <defName>Apparel_AllAroundHelperSuit_Miho</defName>
+    <label>E.G.O.Suit AllAroundHelper (Miho Race)</label>
+    <description>.</description>
+    <graphicData>
+      <texPath>Anomaly/AllAroundHelper/Miho/Apparel/Icon</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Anomaly/AllAroundHelper/Miho/Apparel/AllAroundHelperSuit</wornGraphicPath>
+    </apparel>
+    <statBases>
+      <WorkToMake>50</WorkToMake>
+    </statBases>
+    <costList>
+      <Apparel_AllAroundHelperSuit>1</Apparel_AllAroundHelperSuit>
+    </costList>
+    <recipeMaker>
+      <unfinishedThingDef>LC_UnfinishedApparelEGO</unfinishedThingDef>
+      <recipeUsers>
+        <li>LC_EGOConvertBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

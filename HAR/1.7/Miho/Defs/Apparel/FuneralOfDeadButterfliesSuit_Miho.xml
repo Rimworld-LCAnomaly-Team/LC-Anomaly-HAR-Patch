@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="Apparel_FuneralOfDeadButterfliesSuit">
+    <defName>Apparel_FuneralOfDeadButterfliesSuit_Miho</defName>
+    <label>E.G.O.Suit FuneralOfDeadButterflies (Miho Race)</label>
+    <description>.</description>
+    <graphicData>
+      <texPath>Anomaly/FuneralOfDeadButterflies/Miho/Apparel/Icon</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Anomaly/FuneralOfDeadButterflies/Miho/Apparel/FuneralOfDeadButterfliesSuit</wornGraphicPath>
+    </apparel>
+    <statBases>
+      <WorkToMake>50</WorkToMake>
+    </statBases>
+    <costList>
+      <Apparel_FuneralOfDeadButterfliesSuit>1</Apparel_FuneralOfDeadButterfliesSuit>
+    </costList>
+    <recipeMaker>
+      <unfinishedThingDef>LC_UnfinishedApparelEGO</unfinishedThingDef>
+      <recipeUsers>
+        <li>LC_EGOConvertBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

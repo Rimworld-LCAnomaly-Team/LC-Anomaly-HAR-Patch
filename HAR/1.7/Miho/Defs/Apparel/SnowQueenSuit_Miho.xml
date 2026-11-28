@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="Apparel_SnowQueenSuit">
+    <defName>Apparel_SnowQueenSuit_Miho</defName>
+    <label>E.G.O.Suit SnowQueen (Miho Race)</label>
+    <description>.</description>
+    <graphicData>
+      <texPath>Anomaly/SnowQueen/Miho/Apparel/Icon</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Anomaly/SnowQueen/Miho/Apparel/SnowQueenSuit</wornGraphicPath>
+    </apparel>
+    <statBases>
+      <WorkToMake>50</WorkToMake>
+    </statBases>
+    <costList>
+      <Apparel_SnowQueenSuit>1</Apparel_SnowQueenSuit>
+    </costList>
+    <recipeMaker>
+      <unfinishedThingDef>LC_UnfinishedApparelEGO</unfinishedThingDef>
+      <recipeUsers>
+        <li>LC_EGOConvertBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

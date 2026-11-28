@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="Apparel_BigBirdSuit">
+    <defName>Apparel_BigBirdSuit_Miho</defName>
+    <label>E.G.O.Suit BigBird (Miho Race)</label>
+    <description>.</description>
+    <graphicData>
+      <texPath>Anomaly/BigBird/Miho/Apparel/Icon</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Anomaly/BigBird/Miho/Apparel/BigBirdSuit</wornGraphicPath>
+    </apparel>
+    <statBases>
+      <WorkToMake>50</WorkToMake>
+    </statBases>
+    <costList>
+      <Apparel_BigBirdSuit>1</Apparel_BigBirdSuit>
+    </costList>
+    <recipeMaker>
+      <unfinishedThingDef>LC_UnfinishedApparelEGO</unfinishedThingDef>
+      <recipeUsers>
+        <li>LC_EGOConvertBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

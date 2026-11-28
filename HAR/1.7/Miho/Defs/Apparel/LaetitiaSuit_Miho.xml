@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="Apparel_LaetitiaSuit">
+    <defName>Apparel_LaetitiaSuit_Miho</defName>
+    <label>E.G.O.Suit Laetitia (Miho Race)</label>
+    <description>.</description>
+    <graphicData>
+      <texPath>Anomaly/Laetitia/Miho/Apparel/Icon</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Anomaly/Laetitia/Miho/Apparel/LaetitiaSuit</wornGraphicPath>
+    </apparel>
+    <statBases>
+      <WorkToMake>50</WorkToMake>
+    </statBases>
+    <costList>
+      <Apparel_LaetitiaSuit>1</Apparel_LaetitiaSuit>
+    </costList>
+    <recipeMaker>
+      <unfinishedThingDef>LC_UnfinishedApparelEGO</unfinishedThingDef>
+      <recipeUsers>
+        <li>LC_EGOConvertBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>
