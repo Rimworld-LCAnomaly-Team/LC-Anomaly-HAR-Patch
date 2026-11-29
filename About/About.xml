@@ -1,30 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-	<name>LC Anomaly HAR Patch</name>
-	<author>DarthCY</author>
-	<packageId>DarthCY.LC.HAR.Patch</packageId>
-	<supportedVersions>
+  <name>LC Anomaly HAR Patch</name>
+  <author>DarthCY</author>
+  <packageId>DarthCY.LC.HAR.Patch</packageId>
+  <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-	<description>Add ego suit body support for some races.</description>
-	<url>https://github.com/DarthCY-K/LC-Anomaly-HAR-Patch</url>
-	<modDependencies>
-		<li> 
-			<packageId>erdelf.HumanoidAlienRaces</packageId>
-			<displayName>Humanoid Alien Races 2.0</displayName>
-			<steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=839005762</steamWorkshopUrl>
-		</li>
-		<li>
-			<packageId>DarthCY.LC.Abnormalities</packageId>
-			<displayName>LC Abnormalities</displayName>
-			<downloadUrl>https://github.com/DarthCY-K/LC-Anomaly-Core/releases/latest</downloadUrl>
-		</li>
-	</modDependencies>
-	<loadAfter>
-		<li>Ancot.KiiroRace</li>
-		<li>Ancot.MiliraRace</li>
-		<li>miho.fortifiedoutremer</li>
-		<li>ASEL.MonolynRace</li>
-		<li>DarthCY.LC.Abnormalities</li>
-	</loadAfter>
+  <description>Pure race texture pack providing tailored E.G.O apparel and accessory graphics for supported alien races via LC Anomaly Core's automatic race graphic routing.</description>
+  <url>https://github.com/DarthCY-K/LC-Anomaly-HAR-Patch</url>
+  <modDependencies>
+    <li>
+      <packageId>DarthCY.LC.AnomalyCore</packageId>
+      <displayName>LC Anomaly Core</displayName>
+      <downloadUrl>https://github.com/DarthCY-K/LC-Anomaly-Core/releases/latest</downloadUrl>
+    </li>
+    <li>
+      <packageId>DarthCY.LC.Abnormalities</packageId>
+      <displayName>LC Abnormalities</displayName>
+      <downloadUrl>https://github.com/DarthCY-K/LC-Anomaly-Core/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>erdelf.HumanoidAlienRaces</li>
+    <li>DarthCY.LC.AnomalyCore</li>
+    <li>DarthCY.LC.Abnormalities</li>
+    <li>Ancot.KiiroRace</li>
+    <li>Ancot.MiliraRace</li>
+    <li>miho.fortifiedoutremer</li>
+    <li>ASEL.MonolynRace</li>
+  </loadAfter>
 </ModMetaData>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <LCAnomalyCore.Defs.RaceApparelGraphicDef>
+    <defName>LC_RaceApparel_Milira</defName>
+    <raceDefName>Milira_Race</raceDefName>
+    <defaultFallbackBodyType>Female</defaultFallbackBodyType>
+    <allowWear>true</allowWear>
+    <entries>
+      <li>
+        <apparelDefName>Apparel_MeatLanternSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/MeatLantern/Milira/Apparel/MeatLanternSuit</wornGraphicPath>
+      </li>
+    </entries>
+  </LCAnomalyCore.Defs.RaceApparelGraphicDef>
+</Defs>

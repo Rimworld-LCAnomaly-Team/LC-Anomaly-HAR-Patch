@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <LCAnomalyCore.Defs.RaceApparelGraphicDef>
+    <defName>LC_RaceApparel_Kiiro</defName>
+    <raceDefName>Kiiro_Race</raceDefName>
+    <defaultFallbackBodyType>Female</defaultFallbackBodyType>
+    <allowWear>true</allowWear>
+    <entries>
+      <li>
+        <apparelDefName>Apparel_MeatLanternSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/MeatLantern/Kiiro/Apparel/MeatLanternSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Accessory_MeatLantern</apparelDefName>
+        <wornGraphicPath>Anomaly/MeatLantern/Kiiro/Accessory/MeatLanternAccessory</wornGraphicPath>
+      </li>
+    </entries>
+  </LCAnomalyCore.Defs.RaceApparelGraphicDef>
+</Defs>
