@@ -74,6 +74,7 @@ public static class MihoLaetitiaArt {
     }
     static void Sleeve(Graphics g,bool right,bool side) {
         var st=g.Save();if(right){g.TranslateTransform(512,0);g.ScaleTransform(-1,1);}
+        if(side){g.TranslateTransform(234,218);g.ScaleTransform(0.62f,0.88f);g.TranslateTransform(-234,-218);}
         Velvet(g,side?"M 236 216 C 214 215 203 233 196 252 C 184 265 166 278 164 293 L 174 320 L 201 337 L 231 316 C 241 290 245 249 236 216 Z":"M 224 216 C 208 213 199 231 193 252 C 178 265 159 279 161 298 L 178 323 L 205 335 L 231 304 C 228 271 236 242 224 216 Z");
         Velvet(g,"M 199 245 C 210 259 222 271 225 291 L 212 327 L 202 337 C 181 333 162 319 157 302 C 170 279 184 262 199 245 Z",true);
         Shape(g,"M 159 297 C 175 309 188 320 209 323 L 203 337 C 181 332 166 321 157 307 Z","#F0E6D8",2);
@@ -85,6 +86,7 @@ public static class MihoLaetitiaArt {
     static void Boots(Graphics g,string dir) {
         bool side=dir=="east";
         if(side) {
+            var bSt=g.Save();g.TranslateTransform(216.5f,396);g.ScaleTransform(0.92f,1.00f);g.TranslateTransform(-218,-396);
             Shape(g,"M 237 362 L 270 356 C 268 382 253 399 246 413 L 242 441 C 229 448 211 446 205 436 L 211 408 Z","#17121B");
             Shape(g,"M 197 359 C 207 371 222 374 244 363 C 243 384 228 399 226 416 C 227 426 240 435 242 443 C 227 450 203 448 196 436 C 190 421 187 402 191 388 Z","#17121B");
             Line(g,"M 202 380 C 197 406 200 427 216 438 M 252 375 L 231 424","#615362",4);
@@ -92,6 +94,8 @@ public static class MihoLaetitiaArt {
             Line(g,"M 198 365 C 213 376 228 372 240 368 M 245 364 L 265 360","#F0E6D8",5);Lace(g,201,370,7,5);Lace(g,246,365,4,5,-1);
             for(int i=0;i<7;i++){int y=382+i*7,x=218-i;Line(g,"M "+(x-6)+" "+y+" L "+(x+6)+" "+(y+6)+" M "+(x+6)+" "+y+" L "+(x-6)+" "+(y+6),"#AD324A",2);}
             Bow(g,218,376,.24f);
+            Line(g,"M 199 437 C 210 448 230 447 239 443","#6F4851",2);
+            g.Restore(bSt);
         } else {
             Shape(g,"M 204 357 C 215 369 234 374 250 366 L 260 396 L 260 439 C 251 448 240 446 234 436 C 221 416 211 395 204 357 Z","#17121B");
             Shape(g,"M 252 365 C 278 373 295 368 305 355 C 307 384 290 412 279 433 C 271 442 263 447 250 445 C 242 438 246 425 251 412 Z","#17121B");
@@ -103,8 +107,8 @@ public static class MihoLaetitiaArt {
                 Line(g,"M "+(x-5)+" "+y+" L "+(x+6)+" "+(y+6)+" M "+(x+5)+" "+y+" L "+(x-3)+" "+(y+6),"#AD324A",1.7f);
                 Line(g,"M "+(x2-5)+" "+y+" L "+(x2+3)+" "+(y+6)+" M "+(x2+5)+" "+y+" L "+(x2-6)+" "+(y+6),"#AD324A",1.7f);
             }Bow(g,231,377,.23f);Bow(g,280,376,.23f);
+            Line(g,"M 237 440 L 255 442 M 253 442 L 274 436","#6F4851",2);
         }
-        Line(g,side?"M 199 437 C 210 448 230 447 239 443":"M 237 440 L 255 442 M 253 442 L 274 436","#6F4851",2);
     }
     static void Collar(Graphics g,bool side) {
         Velvet(g,side?"M 227 219 L 235 190 L 251 205 L 270 211 L 287 232 L 255 236 Z":"M 220 224 L 230 190 L 248 209 L 264 209 L 282 190 L 293 224 L 276 238 L 237 238 Z");
@@ -113,13 +117,16 @@ public static class MihoLaetitiaArt {
     }
     static void Skirt(Graphics g,bool side,bool back) {
         // Preserve opaque pelvis through 336 and an unadorned central thigh window.
-        Velvet(g,side?"M 217 283 L 277 282 C 281 304 291 321 298 337 L 189 337 C 189 318 204 298 217 283 Z":"M 220 283 C 242 294 273 293 290 282 C 303 300 310 318 313 337 L 200 337 C 201 316 210 298 220 283 Z");
+        Velvet(g,side?"M 216 283 L 288 282 C 286 298 283 318 280 337 L 191 337 C 192 318 204 298 216 283 Z":"M 220 283 C 242 294 273 293 290 282 C 303 300 310 318 313 337 L 200 337 C 201 316 210 298 220 283 Z");
+        var skSt=g.Save();
+        if(side){g.TranslateTransform(238,286);g.ScaleTransform(0.74f,0.96f);g.TranslateTransform(-238,-286);}
         Velvet(g,side?"M 219 284 C 238 296 260 293 275 282 C 276 300 288 315 305 329 L 285 337 L 253 326 L 228 337 L 207 354 L 163 340 C 185 320 205 299 219 284 Z":"M 221 282 C 241 296 273 296 290 282 C 307 304 331 322 348 341 L 316 356 L 284 336 L 257 327 L 229 337 L 200 355 L 164 340 C 184 322 207 301 221 282 Z",true);
         if(side)Line(g,"M 220 303 L 181 337 M 231 304 L 210 337 M 245 303 L 239 327 M 260 301 L 277 327","#4C0B1B",2.4f); else for(int i=0;i<7;i++){int x=178+i*23;Line(g,"M "+(221+i*11)+" 301 L "+x+" "+(i==0||i==6?337:329),"#4C0B1B",2.4f);}
         Line(g,side?"M 167 340 L 205 350 L 229 333 L 253 322 L 285 333 L 302 329":"M 168 340 L 199 351 L 230 332 L 257 323 L 285 332 L 316 352 L 344 341","#F0E6D8",5);
         Lace(g,171,342,6,5,1.7f);Lace(g,202,349,6,5,-3);Lace(g,232,331,6,5,-1.3f);
         Lace(g,260,324,5,5,1.7f);if(!side){Lace(g,287,334,6,5,3.2f);Lace(g,317,352,6,5,-2);}
         Bow(g,201,342,.18f);Bow(g,252,320,.18f);if(!side)Bow(g,316,345,.18f);
+        g.Restore(skSt);
         Line(g,side?"M 219 289 L 273 289":"M 220 289 C 240 300 274 300 291 289","#17121B",6);
         if(back)Bow(g,256,284,1.1f);else {Heart(g,side?267:255,290,.62f);Bell(g,side?267:255,299,.34f);}
     }
@@ -146,7 +153,7 @@ public static class MihoLaetitiaArt {
         Lace(g,219,254,5,9,2.7f);Lace(g,255,265,5,9,-2.7f);Line(g,"M 255 209 L 255 254","#5D0F1C",2);Skirt(g,false,true);Garter(g,false);
     }
     static void Side(Graphics g,bool thin) {
-        Velvet(g,"M 227 216 L 265 210 C 276 220 280 229 "+(thin?"287 242 C 294 257 290 275 288 287":"309 237 C 323 253 315 278 295 288")+" C 289 298 283 313 285 337 L 189 337 C 190 317 205 296 219 280 Z");Skirt(g,true,false);
+        Velvet(g,"M 221 216 L 265 210 C 276 220 280 229 "+(thin?"287 242 C 292 257 290 275 287 288":"306 237 C 318 252 314 276 291 288")+" C 286 298 282 315 280 337 L 191 337 C 192 317 204 297 219 282 C 224 265 223 240 221 216 Z");Skirt(g,true,false);
         Velvet(g,thin?"M 261 229 C 289 232 296 253 287 272 L 270 280 L 256 261 Z":"M 263 227 C 289 230 312 243 312 256 C 319 273 300 289 274 280 L 258 259 Z",true);
         Line(g,thin?"M 267 263 L 284 259":"M 277 268 C 293 274 307 263 307 255","#4D1022",2.5f);
         Shape(g,"M 264 271 L 283 277 L 275 291 L 261 287 Z","#25131D",1.4f);

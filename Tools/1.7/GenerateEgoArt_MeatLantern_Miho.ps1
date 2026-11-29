@@ -93,6 +93,7 @@ public static class MihoMeatLanternArt {
     }
     static void Sleeve(Graphics g,bool right,bool side) {
         var s=g.Save();if(right){g.TranslateTransform(512,0);g.ScaleTransform(-1,1);}
+        if(side){g.TranslateTransform(234,218);g.ScaleTransform(0.62f,0.88f);g.TranslateTransform(-234,-218);}
         Pale(g,side?
             "M 236 216 C 216 211 206 231 197 250 C 183 264 159 278 158 298 L 172 322 L 201 337 L 232 316 C 244 284 247 245 236 216 Z":
             "M 224 216 C 207 209 199 230 192 250 C 176 264 155 280 158 300 L 175 325 L 205 337 L 232 305 C 231 273 238 239 224 216 Z");
@@ -109,6 +110,7 @@ public static class MihoMeatLanternArt {
     static void Boots(Graphics g,string dir) {
         // Opaque boot silhouettes retain the reference's proven real-body coverage.
         if(dir=="east") {
+            var bSt=g.Save();g.TranslateTransform(216.5f,396);g.ScaleTransform(0.92f,1.00f);g.TranslateTransform(-218,-396);
             Shape(g,"M 237 362 L 270 356 C 268 382 253 399 246 413 L 242 441 C 229 448 211 446 205 436 L 211 408 Z","#2B252A");
             Chitin(g,"M 251 366 L 265 360 C 260 383 246 398 240 410 L 233 428 L 225 425 C 229 403 244 383 251 366 Z");
             Shape(g,"M 197 359 C 207 371 222 374 244 363 C 243 384 228 399 226 416 C 227 426 240 435 242 443 C 227 450 203 448 196 436 C 190 421 187 402 191 388 Z","#2B252A");
@@ -117,6 +119,7 @@ public static class MihoMeatLanternArt {
             Shape(g,"M 213 385 L 224 388 L 222 399 L 211 396 Z","#140A0C",1.2f);Bud(g,217,392,0.38f);
             Line(g,"M 196 414 C 197 429 207 439 218 442","#9D7157",1.8f);
             Chitin(g,"M 198 427 L 210 432 L 230 438 L 236 443 C 222 447 205 442 198 436 Z",1.6f);
+            g.Restore(bSt);
         } else {
             Shape(g,"M 204 357 C 215 369 234 374 250 366 L 260 396 L 260 439 C 251 448 240 446 234 436 C 221 416 211 395 204 357 Z","#2B252A");
             Shape(g,"M 252 365 C 278 373 295 368 305 355 C 307 384 290 412 279 433 C 271 442 263 447 250 445 C 242 438 246 425 251 412 Z","#2B252A");
@@ -194,10 +197,13 @@ public static class MihoMeatLanternArt {
         Bud(g,255,254,1.45f);Bud(g,255,285,0.55f);Garter(g,false);
     }
     static void Side(Graphics g,bool thin) {
-        Pale(g,"M 227 216 L 265 210 C 276 220 280 229 "+(thin?"287 242 C 294 257 290 275 288 287":"309 237 C 323 253 315 278 295 288")+" C 289 298 283 313 285 337 L 189 337 C 190 317 205 296 219 280 Z");
+        Pale(g,"M 221 216 L 265 210 C 276 220 280 229 "+(thin?"287 242 C 292 257 290 275 287 288":"306 237 C 318 252 314 276 291 288")+" C 286 298 282 315 280 337 L 191 337 C 192 317 204 297 219 282 C 224 265 223 240 221 216 Z");
+        var skSt=g.Save();g.TranslateTransform(238,286);g.ScaleTransform(0.74f,0.96f);g.TranslateTransform(-238,-286);
         Pale(g,"M 219 283 C 241 294 260 292 275 281 C 279 302 289 321 299 341 L 276 349 L 253 325 L 230 337 L 207 354 L 165 339 C 188 318 202 300 219 283 Z");
         Chitin(g,"M 218 290 L 265 293 L 274 306 L 239 323 L 207 348 L 180 337 Z");
         Line(g,"M 214 311 L 194 334 L 206 338 M 224 316 L 211 335","#B88765",2);
+        for(int i=0;i<5;i++)Fang(g,241+i*12,324+(i<2?-i*5:(i-2)*5-10),12,-25);
+        g.Restore(skSt);
         Pale(g,thin?"M 261 229 C 289 232 296 253 287 272 L 270 280 L 256 261 Z":
             "M 263 227 C 289 230 312 243 312 256 C 319 273 300 289 274 280 L 258 259 Z");
         Chitin(g,thin?"M 259 260 C 270 272 282 270 289 259 L 287 280 L 272 296 L 248 292 Z":
@@ -205,7 +211,6 @@ public static class MihoMeatLanternArt {
         Line(g,thin?"M 272 275 L 271 288 M 283 273 L 279 288":
             "M 279 281 L 276 291 M 295 278 L 287 290","#B88765",2);
         Shape(g,"M 239 289 L 278 291 L 282 300 L 242 301 Z","#2B252A",2);
-        for(int i=0;i<5;i++)Fang(g,241+i*12,324+(i<2?-i*5:(i-2)*5-10),12,-25);
         Sleeve(g,false,true);Collar(g,true);
         // Forward lapel ornament survives the above-hair layer.
         Line(g,"M 280 243 C 289 234 295 247 290 255","#A2F538",1.8f);

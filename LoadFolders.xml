@@ -6,5 +6,6 @@
     <li IfModActive="Ancot.KiiroRace">HAR/1.7/Kiiro</li>
     <li IfModActive="ancot.milirarace">HAR/1.7/Milira</li>
     <li IfModActive="miho.fortifiedoutremer">HAR/1.7/Miho</li>
+    <li IfModActive="ASEL.MonolynRace">HAR/1.7/Monolyn</li>
   </v1.7>
 </loadFolders>

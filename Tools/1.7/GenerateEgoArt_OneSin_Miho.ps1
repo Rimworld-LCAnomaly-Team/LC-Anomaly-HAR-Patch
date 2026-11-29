@@ -64,6 +64,7 @@ public static class MihoPenitenceArt {
     static void Rivet(Graphics g,float x,float y){Oval(g,"#140A0C",x-2.4f,y-2.4f,4.8f,4.8f);Oval(g,"#D9B664",x-1.5f,y-1.5f,3,3);Oval(g,"#FFF5DC",x-0.8f,y-1,1,1);}
     static void Sleeve(Graphics g,bool right,bool side){
         var st=g.Save();if(right){g.TranslateTransform(512,0);g.ScaleTransform(-1,1);}
+        if(side){g.TranslateTransform(234,218);g.ScaleTransform(0.62f,0.88f);g.TranslateTransform(-234,-218);}
         Gradient(g,side?"M 237 215 C 214 212 204 231 196 252 C 180 266 159 281 157 301 L 174 323 L 203 337 L 234 313 C 243 283 247 244 237 215 Z":"M 223 214 C 207 210 198 231 191 251 C 177 265 156 281 157 301 L 176 324 L 205 337 L 232 306 C 232 274 238 242 223 214 Z","#C9C5BD","#95918A");
         Shape(g,"M 192 252 C 199 267 213 283 228 290 L 218 318 L 203 333 L 179 319 L 165 300 C 181 288 188 270 192 252 Z","#1D2338",2.5f);
         Line(g,"M 193 261 C 197 280 208 293 216 300 L 204 321 L 178 306","#D9B664",2);
@@ -76,6 +77,7 @@ public static class MihoPenitenceArt {
     static void Boots(Graphics g,string dir) {
         bool side=dir=="east";
         if(side) {
+            var bSt=g.Save();g.TranslateTransform(216.5f,396);g.ScaleTransform(0.92f,1.00f);g.TranslateTransform(-218,-396);
             Shape(g,"M 237 362 L 270 356 C 268 382 253 399 246 413 L 242 441 C 229 448 211 446 205 436 L 211 408 Z","#252431");
             Armor(g,"M 251 366 L 265 360 C 260 383 246 398 240 410 L 233 428 L 225 425 C 229 403 244 383 251 366 Z",false);
             Shape(g,"M 197 359 C 207 371 222 374 244 363 C 243 384 228 399 226 416 C 227 426 240 435 242 443 C 227 450 203 448 196 436 C 190 421 187 402 191 388 Z","#252431");
@@ -83,6 +85,7 @@ public static class MihoPenitenceArt {
             Line(g,"M 198 389 L 230 395 M 198 402 L 220 408","#D9B664",5);
             Shape(g,"M 215 387 L 223 389 L 221 397 L 213 395 Z","#FFF5DC",1.4f);
             Line(g,"M 196 414 C 197 429 207 439 218 442","#B88473",1.6f);
+            g.Restore(bSt);
         } else {
             Shape(g,"M 204 357 C 215 369 234 374 250 366 L 260 396 L 260 439 C 251 448 240 446 234 436 C 221 416 211 395 204 357 Z","#252431");
             Shape(g,"M 252 365 C 278 373 295 368 305 355 C 307 384 290 412 279 433 C 271 442 263 447 250 445 C 242 438 246 425 251 412 Z","#252431");
@@ -157,17 +160,20 @@ public static class MihoPenitenceArt {
         Cross(g,201,336,0.28f,false);Cross(g,313,336,0.28f,false);Briar(g,180,342,0.6f);Briar(g,313,344,0.55f);Garter(g,false);
     }
     static void Side(Graphics g,bool thin){
-        Armor(g,"M 227 216 L 265 210 C 276 220 280 229 "+(thin?"287 242 C 294 257 290 275 288 287":"309 237 C 323 253 315 278 295 288")+" C 289 298 283 313 285 337 L 189 337 C 190 317 205 296 219 280 Z",false);
+        Armor(g,"M 221 216 L 265 210 C 276 220 280 229 "+(thin?"287 242 C 292 257 290 275 287 288":"306 237 C 318 252 314 276 291 288")+" C 286 298 282 315 280 337 L 191 337 C 192 317 204 297 219 282 C 224 265 223 240 221 216 Z",false);
+        var skSt=g.Save();g.TranslateTransform(238,286);g.ScaleTransform(0.74f,0.96f);g.TranslateTransform(-238,-286);
         Shape(g,"M 219 283 C 241 294 260 292 275 281 C 279 302 289 321 299 341 L 276 349 L 253 325 L 230 337 L 207 354 L 165 339 C 188 318 202 300 219 283 Z","#1D2338",3.6f);
         Gradient(g,"M 215 294 L 238 310 L 229 326 L 207 349 L 180 336 Z","#C9C5BD","#95918A",2.8f);
         Gradient(g,"M 263 297 L 273 288 L 291 335 L 277 343 L 255 321 Z","#C9C5BD","#95918A",2.8f);
         Line(g,"M 189 335 L 207 341 L 229 315 M 272 310 L 282 337","#D9B664",2);
+        Cross(g,279,326,0.27f,false);Briar(g,182,338,0.6f);
+        g.Restore(skSt);
         Armor(g,thin?"M 261 229 C 289 232 296 253 287 272 L 270 280 L 256 261 Z":"M 263 227 C 289 230 312 243 312 256 C 319 273 300 289 274 280 L 258 259 Z",true);
         Line(g,thin?"M 267 263 L 280 258":"M 277 268 C 293 271 304 262 306 255","#491216",2.5f);
         Line(g,"M 277 232 L 286 248 M 272 278 L 266 295","#302328",5);
         Cross(g,thin?284:298,258,0.47f,true);
         Shape(g,"M 244 298 L 281 292 L 285 303 L 243 311 Z","#302328",2);Rivet(g,276,301);
-        Sleeve(g,false,true);Collar(g,true);Cross(g,279,326,0.27f,false);Briar(g,182,338,0.6f);Garter(g,true);
+        Sleeve(g,false,true);Collar(g,true);Garter(g,true);
     }
     static Bitmap Draw(string dir,bool thin) {
         using(var high=new Bitmap(N*Scale,N*Scale,PixelFormat.Format32bppArgb)) {

@@ -103,6 +103,7 @@ public static class MihoGroupBArt {
     }
     static void Sleeve(Graphics g,bool right,bool side) {
         var st=g.Save();if(right){g.TranslateTransform(512,0);g.ScaleTransform(-1,1);}
+        if(side){g.TranslateTransform(234,218);g.ScaleTransform(0.62f,0.88f);g.TranslateTransform(-234,-218);}
         Velvet(g,side?"M 236 216 C 214 215 203 233 196 252 C 184 265 166 278 164 293 L 174 320 L 201 337 L 231 316 C 241 290 245 249 236 216 Z":"M 224 216 C 208 213 199 231 193 252 C 178 265 159 279 161 298 L 178 323 L 205 335 L 231 304 C 228 271 236 242 224 216 Z");
         string p=Theme==2?"M 199 245 C 210 259 222 271 225 291 L 212 327 L 202 337 L 197 328 L 185 333 L 180 321 L 165 319 L 169 307 L 155 302 C 170 279 184 262 199 245 Z":"M 199 245 C 210 259 222 271 225 291 L 212 327 L 202 337 C 181 333 162 319 157 302 C 170 279 184 262 199 245 Z";
         Velvet(g,p,true);Embroider(g,p);
@@ -114,7 +115,7 @@ public static class MihoGroupBArt {
         g.Restore(st);
     }
     static void Boots(Graphics g,string dir) {
-        bool side=dir=="east";string boot=Theme==0?"#FAFBFF":Theme==1?"#281342":"#17151D";
+        bool side=dir=="east";string boot=Theme==0?"#FAFBFF":Theme==1?"#281342":"#17151D";var bSt=g.Save();if(side){g.TranslateTransform(216.5f,396);g.ScaleTransform(0.92f,1.00f);g.TranslateTransform(-218,-396);}
         if(side) {
             Shape(g,"M 237 362 L 270 356 C 268 382 253 399 246 413 L 242 441 C 229 448 211 446 205 436 L 211 408 Z",boot);
             Shape(g,"M 197 359 C 207 371 222 374 244 363 C 243 384 228 399 226 416 C 227 426 240 435 242 443 C 227 450 203 448 196 436 C 190 421 187 402 191 388 Z",boot);
@@ -137,7 +138,7 @@ public static class MihoGroupBArt {
             }
         }
         Line(g,side?"M 201 387 C 199 406 204 427 216 437":"M 219 379 L 235 415 M 290 378 L 277 410",Theme==2?"#AA6C5A":"#FFFFFF",1.6f);
-        Line(g,side?"M 199 437 C 210 448 230 447 239 443":"M 237 440 L 255 442 M 253 442 L 274 436",Trim,3);
+        Line(g,side?"M 199 437 C 210 448 230 447 239 443":"M 237 440 L 255 442 M 253 442 L 274 436",Trim,3);g.Restore(bSt);
     }
     static void Collar(Graphics g,bool side) {
         string p=side?"M 227 219 L 235 190 L 251 205 L 270 211 L 287 232 L 255 236 Z":"M 220 224 L 230 190 L 248 209 L 264 209 L 282 190 L 293 224 L 276 238 L 237 238 Z";
@@ -154,7 +155,8 @@ public static class MihoGroupBArt {
     }
     static void Skirt(Graphics g,bool side,bool back) {
         // Opaque fitted pelvis through row 336; central bare-thigh window remains clear.
-        Velvet(g,side?"M 217 283 L 277 282 C 281 304 291 321 298 337 L 189 337 C 189 318 204 298 217 283 Z":"M 220 283 C 242 294 273 293 290 282 C 303 300 310 318 313 337 L 200 337 C 201 316 210 298 220 283 Z");
+        Velvet(g,side?"M 216 283 L 288 282 C 286 298 283 318 280 337 L 191 337 C 192 318 204 298 216 283 Z":"M 220 283 C 242 294 273 293 290 282 C 303 300 310 318 313 337 L 200 337 C 201 316 210 298 220 283 Z");
+        var skSt=g.Save();if(side){g.TranslateTransform(238,286);g.ScaleTransform(0.74f,0.96f);g.TranslateTransform(-238,-286);}
         string p=side?"M 219 284 C 238 296 260 293 275 282 C 276 300 288 315 305 329 L 285 337 L 253 326 L 228 337 L 207 354 L 163 340 C 185 320 205 299 219 284 Z":"M 221 282 C 241 296 273 296 290 282 C 307 304 331 322 348 341 L 316 356 L 284 336 L 257 327 L 229 337 L 200 355 L 164 340 C 184 322 207 301 221 282 Z";
         if(Theme==1&&!side)p="M 221 282 C 241 296 273 296 290 282 C 310 305 334 332 350 354 L 323 365 L 298 341 L 277 332 L 257 327 L 229 337 L 200 355 L 164 340 C 184 322 207 301 221 282 Z";
         if(Theme==2&&!side)p="M 221 282 C 241 296 273 296 290 282 L 311 307 L 333 329 L 348 341 L 335 345 L 330 357 L 320 349 L 314 360 L 302 341 L 289 344 L 278 331 L 257 327 L 229 337 L 200 355 L 184 346 L 164 340 C 184 322 207 301 221 282 Z";
@@ -176,7 +178,7 @@ public static class MihoGroupBArt {
         }
         Embroider(g,p);
         Line(g,side?"M 167 340 L 205 350 L 229 333 L 253 322 L 285 333 L 302 329":"M 168 340 L 199 351 L 230 332 L 257 323 L 285 332 L 316 352 L 344 341",Trim,3);
-        Line(g,side?"M 219 289 L 273 289":"M 220 289 C 240 300 274 300 291 289",Theme==0?"#14101B":Dark,7);
+        g.Restore(skSt);Line(g,side?"M 219 289 L 273 289":"M 220 289 C 240 300 274 300 291 289",Theme==0?"#14101B":Dark,7);
         if(Theme==1){Star(g,side?265:255,295,8);Star(g,200,333,6);if(!side)Star(g,315,337,6);}
         else if(Theme==0){Oval(g,"#E5BE59",side?269:255,289,6,6);Feather(g,201,335,.5f);}
         else {Flame(g,side?265:255,299,.4f);Flame(g,197,333,.38f);if(!side)Flame(g,316,335,.4f);}
@@ -214,7 +216,7 @@ public static class MihoGroupBArt {
         Line(g,"M 255 272 L 255 286",Trim,2);Skirt(g,false,true);Garter(g,false);
     }
     static void Side(Graphics g,bool thin) {
-        Velvet(g,"M 227 216 L 265 210 C 276 220 280 229 "+(thin?"287 242 C 294 257 290 275 288 287":"309 237 C 323 253 315 278 295 288")+" C 289 298 283 313 285 337 L 189 337 C 190 317 205 296 219 280 Z");Skirt(g,true,false);
+        Velvet(g,"M 221 216 L 265 210 C 276 220 280 229 "+(thin?"287 242 C 292 257 290 275 287 288":"306 237 C 318 252 314 276 291 288")+" C 286 298 282 315 280 337 L 191 337 C 192 317 204 297 219 282 C 224 265 223 240 221 216 Z");Skirt(g,true,false);
         Velvet(g,thin?"M 261 229 C 289 232 296 253 287 272 L 270 280 L 256 261 Z":"M 263 227 C 289 230 312 243 312 256 C 319 273 300 289 274 280 L 258 259 Z",true);
         Line(g,thin?"M 267 263 L 284 259":"M 277 268 C 293 274 307 263 307 255",Dark,2.5f);
         Line(g,"M 265 273 L 263 286 M 280 278 L 275 288",Trim,2);

@@ -70,6 +70,7 @@ public static class MihoMimicryArt {
     }
     static void Sleeve(Graphics g,bool right,bool side) {
         var s=g.Save();if(right){g.TranslateTransform(512,0);g.ScaleTransform(-1,1);}
+        if(side){g.TranslateTransform(234,218);g.ScaleTransform(0.62f,0.88f);g.TranslateTransform(-234,-218);}
         Flesh(g,side?"M 236 216 C 214 215 203 233 196 252 C 184 265 166 278 164 293 L 174 320 L 201 337 L 231 316 C 241 290 245 249 236 216 Z":"M 224 216 C 208 213 199 231 193 252 C 178 265 159 279 161 298 L 178 323 L 205 335 L 231 304 C 228 271 236 242 224 216 Z",false);
         Shape(g,"M 163 291 C 176 287 195 295 214 314 L 203 335 C 183 331 169 321 160 305 Z","#19141A");
         Flesh(g,"M 194 250 C 203 259 214 268 224 268 L 218 285 C 198 282 185 273 181 269 Z",true);
@@ -87,6 +88,7 @@ public static class MihoMimicryArt {
     static void Boots(Graphics g,string dir) {
         bool side=dir=="east";
         if(side) {
+            var bSt=g.Save();g.TranslateTransform(216.5f,396);g.ScaleTransform(0.92f,1.00f);g.TranslateTransform(-218,-396);
             Shape(g,"M 237 362 L 270 356 C 268 382 253 399 246 413 L 242 441 C 229 448 211 446 205 436 L 211 408 Z","#19141A");
             Flesh(g,"M 251 366 L 265 360 C 260 383 246 398 240 410 L 233 428 L 225 425 C 229 403 244 383 251 366 Z",false);
             Shape(g,"M 197 359 C 207 371 222 374 244 363 C 243 384 228 399 226 416 C 227 426 240 435 242 443 C 227 450 203 448 196 436 C 190 421 187 402 191 388 Z","#19141A");
@@ -94,6 +96,7 @@ public static class MihoMimicryArt {
             Line(g,"M 198 389 L 230 395 M 198 402 L 220 408","#D62835",5);
             Shape(g,"M 215 387 L 223 389 L 221 397 L 213 395 Z","#F4ECE0",1.4f);
             Line(g,"M 196 414 C 197 429 207 439 218 442","#F25D64",1.6f);
+            g.Restore(bSt);
         } else {
             Shape(g,"M 204 357 C 215 369 234 374 250 366 L 260 396 L 260 439 C 251 448 240 446 234 436 C 221 416 211 395 204 357 Z","#19141A");
             Shape(g,"M 252 365 C 278 373 295 368 305 355 C 307 384 290 412 279 433 C 271 442 263 447 250 445 C 242 438 246 425 251 412 Z","#19141A");
@@ -164,9 +167,11 @@ public static class MihoMimicryArt {
     }
     static void Side(Graphics g,bool thin) {
         // Swept-back coat, with an independently fitted east-facing bust.
-        Flesh(g,"M 227 216 L 265 210 C 276 220 280 229 "+(thin?"287 242 C 294 257 290 275 288 287":"309 237 C 323 253 315 278 295 288")+" C 289 298 283 313 285 337 L 189 337 C 190 317 205 296 219 280 Z",false);
+        Flesh(g,"M 221 216 L 265 210 C 276 220 280 229 "+(thin?"287 242 C 292 257 290 275 287 288":"306 237 C 318 252 314 276 291 288")+" C 286 298 282 315 280 337 L 191 337 C 192 317 204 297 219 282 C 224 265 223 240 221 216 Z",false);
+        var skSt=g.Save();g.TranslateTransform(238,286);g.ScaleTransform(0.74f,0.96f);g.TranslateTransform(-238,-286);
         Flesh(g,"M 219 283 C 241 294 260 292 275 281 C 279 302 289 321 299 341 L 276 349 L 253 325 L 230 337 L 207 354 L 165 339 C 188 318 202 300 219 283 Z",false);
         Line(g,"M 215 307 L 184 336 L 207 343 L 234 317","#F25D64",3);
+        g.Restore(skSt);
         Flesh(g,thin?"M 261 229 C 289 232 296 253 287 272 L 270 280 L 256 261 Z":"M 263 227 C 289 230 312 243 312 256 C 319 273 300 289 274 280 L 258 259 Z",true);
         Line(g,thin?"M 267 263 L 280 258":"M 277 268 C 293 271 304 262 306 255","#4D0710",2.5f);
         Line(g,thin?"M 272 239 C 282 241 286 247 286 254":"M 280 239 C 294 240 304 249 306 255","#F25D64",2);

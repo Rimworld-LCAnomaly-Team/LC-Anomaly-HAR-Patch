@@ -124,6 +124,7 @@ public static class MihoGroupFArt {
     }
     static void Sleeve(Graphics g,bool right,bool side) {
         var st=g.Save();if(right){g.TranslateTransform(512,0);g.ScaleTransform(-1,1);}
+        if(side){g.TranslateTransform(234,218);g.ScaleTransform(0.62f,0.88f);g.TranslateTransform(-234,-218);}
         string shell=side?"M 236 216 C 214 215 203 233 196 252 C 184 265 166 278 164 293 L 174 320 L 201 337 L 231 316 C 241 290 245 249 236 216 Z":"M 224 216 C 208 213 199 231 193 252 C 178 265 159 279 161 298 L 178 323 L 205 335 L 231 304 C 228 271 236 242 224 216 Z";
         Fabric(g,shell);Material(g,shell);
         if(Theme==0) {
@@ -159,7 +160,7 @@ public static class MihoGroupFArt {
         }g.Restore(st);
     }
     static void Boots(Graphics g,string dir) {
-        bool side=dir=="east";string boot=Theme==0?"#30383B":Theme==1?"#211735":"#35251F";
+        bool side=dir=="east";string boot=Theme==0?"#30383B":Theme==1?"#211735":"#35251F";var bSt=g.Save();if(side){g.TranslateTransform(216.5f,396);g.ScaleTransform(0.92f,1.00f);g.TranslateTransform(-218,-396);}
         if(side) {
             Shape(g,"M 237 362 L 270 356 C 268 382 253 399 246 413 L 242 441 C 229 448 211 446 205 436 L 211 408 Z",boot);
             Line(g,"M 251 375 L 231 424",Main,8);BootDetail(g,250,383,28);
@@ -175,7 +176,7 @@ public static class MihoGroupFArt {
             Line(g,"M 208 365 C 221 376 236 378 249 372 M 255 372 C 275 377 294 370 302 362",Trim,4);
             BootDetail(g,229,385,-21);BootDetail(g,282,383,24);
         }
-        Line(g,side?"M 199 437 C 210 448 230 447 239 443":"M 237 440 L 255 442 M 253 442 L 274 436",Theme==1?Main:Trim,2.4f);
+        Line(g,side?"M 199 437 C 210 448 230 447 239 443":"M 237 440 L 255 442 M 253 442 L 274 436",Theme==1?Main:Trim,2.4f);g.Restore(bSt);
     }
     static void Collar(Graphics g,bool side) {
         string p=side?"M 227 219 L 235 190 L 251 205 L 270 211 L 287 232 L 255 236 Z":"M 220 224 L 230 190 L 248 209 L 264 209 L 282 190 L 293 224 L 276 238 L 237 238 Z";
@@ -186,7 +187,8 @@ public static class MihoGroupFArt {
         if(Theme==2){Straw(g,side?246:239,217,.65f);if(!side)Straw(g,274,217,.65f);}
     }
     static void Skirt(Graphics g,bool side,bool back) {
-        Fabric(g,side?"M 217 283 L 277 282 C 281 304 291 321 298 337 L 189 337 C 189 318 204 298 217 283 Z":"M 220 283 C 242 294 273 293 290 282 C 303 300 310 318 313 337 L 200 337 C 201 316 210 298 220 283 Z");
+        Fabric(g,side?"M 216 283 L 288 282 C 286 298 283 318 280 337 L 191 337 C 192 318 204 298 216 283 Z":"M 220 283 C 242 294 273 293 290 282 C 303 300 310 318 313 337 L 200 337 C 201 316 210 298 220 283 Z");
+        var skSt=g.Save();if(side){g.TranslateTransform(238,286);g.ScaleTransform(0.74f,0.96f);g.TranslateTransform(-238,-286);}
         string hem=side?"M 219 284 C 238 296 260 293 275 282 C 276 300 288 315 305 329 L 285 337 L 253 326 L 228 337 L 207 354 L 163 340 C 185 320 205 299 219 284 Z":"M 221 282 C 241 296 273 296 290 282 C 307 304 331 322 348 341 L 316 356 L 284 336 L 257 327 L 229 337 L 200 355 L 164 340 C 184 322 207 301 221 282 Z";
         Fabric(g,hem,true);Material(g,hem);
         var st=g.Save();using(var p=Path(hem))g.SetClip(p,CombineMode.Intersect);
@@ -207,7 +209,7 @@ public static class MihoGroupFArt {
             Line(g,"M 165 338 L 199 350 L 229 332 L 256 324 L 284 332 L 316 351 L 345 340","#D3A957",7);
             for(int i=0;i<30;i++){int x=165+i*6;Straw(g,x,337+(i%3)*3,.45f);}
         }g.Restore(st);
-        Line(g,side?"M 219 289 L 273 289":"M 220 289 C 240 300 274 300 291 289","#382A26",8);
+        g.Restore(skSt);Line(g,side?"M 219 289 L 273 289":"M 220 289 C 240 300 274 300 291 289","#382A26",8);
         Shape(g,side?"M 258 287 L 271 287 L 271 295 L 258 295 Z":"M 248 291 L 264 291 L 264 300 L 248 300 Z",Theme==1?Trim:Gold,1.4f);
         if(back)Signature(g,256,311,.39f);
     }
@@ -260,7 +262,7 @@ public static class MihoGroupFArt {
         Line(g,"M 255 270 L 255 284",Main,thin?2:4);Skirt(g,false,true);Garter(g,false);
     }
     static void Side(Graphics g,bool thin) {
-        Fabric(g,"M 227 216 L 265 210 C 276 220 280 229 "+(thin?"287 242 C 294 257 290 275 288 287":"309 237 C 323 253 315 278 295 288")+" C 289 298 283 313 285 337 L 189 337 C 190 317 205 296 219 280 Z");Skirt(g,true,false);
+        Fabric(g,"M 221 216 L 265 210 C 276 220 280 229 "+(thin?"287 242 C 292 257 290 275 287 288":"306 237 C 318 252 314 276 291 288")+" C 286 298 282 315 280 337 L 191 337 C 192 317 204 297 219 282 C 224 265 223 240 221 216 Z");Skirt(g,true,false);
         string bust=thin?"M 261 229 C 289 232 296 252 288 269 L 277 278 L 254 267 L 250 244 Z":"M 264 228 C 286 227 310 238 315 253 C 320 271 303 283 286 280 L 260 267 L 252 246 Z";
         Fabric(g,bust,true);Material(g,bust);
         Line(g,thin?"M 270 267 L 285 265":"M 280 272 C 293 278 306 272 311 263",Dark,2.6f);
