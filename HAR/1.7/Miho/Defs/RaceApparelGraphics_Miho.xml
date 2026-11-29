@@ -94,6 +94,10 @@
         <apparelDefName>Apparel_ScarecrowSearchingForWisdomSuit</apparelDefName>
         <wornGraphicPath>Anomaly/ScarecrowSearchingForWisdom/Miho/Apparel/ScarecrowSearchingForWisdomSuit</wornGraphicPath>
       </li>
+      <li>
+        <apparelDefName>Accessory_MeatLantern</apparelDefName>
+        <wornGraphicPath>Anomaly/MeatLantern/Miho/Accessory/MeatLanternAccessory</wornGraphicPath>
+      </li>
     </entries>
   </LCAnomalyCore.Defs.RaceApparelGraphicDef>
 </Defs>
