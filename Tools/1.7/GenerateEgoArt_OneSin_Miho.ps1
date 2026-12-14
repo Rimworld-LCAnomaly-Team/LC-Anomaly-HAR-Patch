@@ -1,7 +1,7 @@
 ﻿param([string]$Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path, [string]$WorkshopBodyRoot = '')
 $ErrorActionPreference = 'Stop'
 # Original procedural vector art. Workshop rasters are read only for strict QA and review.
-Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
+$artSource = @'
 using System;
 using System.IO;
 using System.Drawing;
@@ -74,33 +74,15 @@ public static class MihoPenitenceArt {
         Shape(g,"M 205 232 L 193 222 L 185 204 L 200 213 L 202 199 L 211 214 L 224 216 L 229 231 Z","#2E303A",2.6f);
         Line(g,"M 198 219 L 219 225","#D9B664",2);Briar(g,193,217,0.7f);g.Restore(st);
     }
-    static void Boots(Graphics g,string dir) {
-        bool side=dir=="east";
-        if(side) {
-            var bSt=g.Save();g.TranslateTransform(216.5f,396);g.ScaleTransform(0.92f,1.00f);g.TranslateTransform(-218,-396);
-            Shape(g,"M 237 362 L 270 356 C 268 382 253 399 246 413 L 242 441 C 229 448 211 446 205 436 L 211 408 Z","#252431");
-            Armor(g,"M 251 366 L 265 360 C 260 383 246 398 240 410 L 233 428 L 225 425 C 229 403 244 383 251 366 Z",false);
-            Shape(g,"M 197 359 C 207 371 222 374 244 363 C 243 384 228 399 226 416 C 227 426 240 435 242 443 C 227 450 203 448 196 436 C 190 421 187 402 191 388 Z","#252431");
-            Armor(g,"M 204 375 C 214 380 224 379 234 374 C 229 389 214 405 214 421 L 222 437 C 211 433 201 420 201 406 Z",false);
-            Line(g,"M 198 389 L 230 395 M 198 402 L 220 408","#D9B664",5);
-            Shape(g,"M 215 387 L 223 389 L 221 397 L 213 395 Z","#FFF5DC",1.4f);
-            Line(g,"M 196 414 C 197 429 207 439 218 442","#B88473",1.6f);
-            g.Restore(bSt);
-        } else {
-            Shape(g,"M 204 357 C 215 369 234 374 250 366 L 260 396 L 260 439 C 251 448 240 446 234 436 C 221 416 211 395 204 357 Z","#252431");
-            Shape(g,"M 252 365 C 278 373 295 368 305 355 C 307 384 290 412 279 433 C 271 442 263 447 250 445 C 242 438 246 425 251 412 Z","#252431");
-            Armor(g,"M 213 372 L 230 381 L 248 428 L 241 432 C 229 412 219 391 213 372 Z",false);
-            Armor(g,"M 278 379 L 296 367 C 291 388 277 415 266 430 L 261 423 Z",false);
-            Line(g,"M 215 383 L 241 390 M 221 398 L 246 405 M 264 387 L 291 380 M 259 403 L 282 397","#D9B664",4.2f);
-            Shape(g,"M 230 383 L 239 385 L 238 393 L 229 391 Z","#FFF5DC",1.3f);
-            Shape(g,"M 273 382 L 282 380 L 281 388 L 272 390 Z","#FFF5DC",1.3f);
-            Line(g,"M 217 378 L 238 425 M 291 377 L 270 419","#B88473",1.5f);
-            Line(g,"M 242 437 L 252 439 M 256 437 L 268 434","#64545E",2);
-        }
+    // MIHO_BOOT_ART
+    static void Boots(Graphics g,string dir,bool thin) {
+        FittedBoots(g,dir,thin,true,"#252431","#B88473","#D9B664");
     }
-    static void BootBuckles(Graphics g,string dir){
-        if(dir=="east"){Cross(g,218,392,0.22f,false);Cross(g,240,391,0.16f,false);}
-        else {Cross(g,234,388,0.22f,false);Cross(g,277,385,0.22f,false);}
+
+    static void BootOrnament(Graphics g) {
+        Armor(g,"M -13 -11 L 0 -6 L 12 -11 L 8 29 L 0 43 L -9 29 Z",false);
+        Line(g,"M -14 3 L 14 3 M -12 19 L 12 19","#D9B664",4);
+        Cross(g,0,3,.22f,false);
     }
     static void Collar(Graphics g,bool side){
         if(side){
@@ -179,7 +161,7 @@ public static class MihoPenitenceArt {
         using(var high=new Bitmap(N*Scale,N*Scale,PixelFormat.Format32bppArgb)) {
             using(var g=Graphics.FromImage(high)) {
                 g.Clear(Color.Transparent);g.ScaleTransform(Scale,Scale);g.SmoothingMode=SmoothingMode.AntiAlias;g.PixelOffsetMode=PixelOffsetMode.HighQuality;
-                Boots(g,dir);BootBuckles(g,dir);if(dir=="south")Front(g,thin);else if(dir=="north")Back(g,thin);else Side(g,thin);
+                Boots(g,dir,thin);if(dir=="south")Front(g,thin);else if(dir=="north")Back(g,thin);else Side(g,thin);
             }
             var b=new Bitmap(N,N,PixelFormat.Format32bppArgb);
             using(var g=Graphics.FromImage(b)){g.InterpolationMode=InterpolationMode.HighQualityBicubic;g.PixelOffsetMode=PixelOffsetMode.HighQuality;g.DrawImage(high,new Rectangle(0,0,N,N));}return b;
@@ -196,7 +178,7 @@ public static class MihoPenitenceArt {
             g.Clear(Color.Transparent);g.SmoothingMode=SmoothingMode.AntiAlias;g.PixelOffsetMode=PixelOffsetMode.HighQuality;
             float s=Math.Min(750f/box.Width,750f/box.Height);float w=box.Width*s,h=box.Height*s;
             g.TranslateTransform((810-w)/2,(810-h)/2);g.ScaleTransform(s,s);g.TranslateTransform(-box.X,-box.Y);
-            Boots(g,"south");BootBuckles(g,"south");Front(g,false);
+            Boots(g,"south",false);Front(g,false);
         }
         var icon=new Bitmap(270,270,PixelFormat.Format32bppArgb);using(var g=Graphics.FromImage(icon)){g.InterpolationMode=InterpolationMode.HighQualityBicubic;g.PixelOffsetMode=PixelOffsetMode.HighQuality;g.DrawImage(high,new Rectangle(0,0,270,270));}high.Dispose();return icon;
     }
@@ -293,6 +275,8 @@ public static class MihoPenitenceArt {
     }
 }
 '@
+$boots = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'MihoBootArt.cs.txt') -Raw
+Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition ($artSource.Replace('// MIHO_BOOT_ART', $boots))
 $review = Join-Path $env:TEMP 'Miho-OneSin-review.png'
 [MihoPenitenceArt]::Run($Root, $review, $WorkshopBodyRoot)
 

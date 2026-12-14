@@ -1,7 +1,7 @@
 ﻿param([string]$Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path, [string]$WorkshopBodyRoot = '')
 $ErrorActionPreference = 'Stop'
 # Original procedural vector art. Workshop rasters are read only for optional QA.
-Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
+$artSource = @'
 using System;
 using System.IO;
 using System.Drawing;
@@ -83,32 +83,20 @@ public static class MihoLaetitiaArt {
         for(int i=0;i<4;i++)Oval(g,"#C8384D",185+i*5,299+i*4,2,2);
         Bow(g,195,318,.24f);g.Restore(st);
     }
-    static void Boots(Graphics g,string dir) {
-        bool side=dir=="east";
-        if(side) {
-            var bSt=g.Save();g.TranslateTransform(216.5f,396);g.ScaleTransform(0.92f,1.00f);g.TranslateTransform(-218,-396);
-            Shape(g,"M 237 362 L 270 356 C 268 382 253 399 246 413 L 242 441 C 229 448 211 446 205 436 L 211 408 Z","#17121B");
-            Shape(g,"M 197 359 C 207 371 222 374 244 363 C 243 384 228 399 226 416 C 227 426 240 435 242 443 C 227 450 203 448 196 436 C 190 421 187 402 191 388 Z","#17121B");
-            Line(g,"M 202 380 C 197 406 200 427 216 438 M 252 375 L 231 424","#615362",4);
-            Line(g,"M 204 383 C 202 402 205 418 211 426","#C2A9AD",1.3f);
-            Line(g,"M 198 365 C 213 376 228 372 240 368 M 245 364 L 265 360","#F0E6D8",5);Lace(g,201,370,7,5);Lace(g,246,365,4,5,-1);
-            for(int i=0;i<7;i++){int y=382+i*7,x=218-i;Line(g,"M "+(x-6)+" "+y+" L "+(x+6)+" "+(y+6)+" M "+(x+6)+" "+y+" L "+(x-6)+" "+(y+6),"#AD324A",2);}
-            Bow(g,218,376,.24f);
-            Line(g,"M 199 437 C 210 448 230 447 239 443","#6F4851",2);
-            g.Restore(bSt);
-        } else {
-            Shape(g,"M 204 357 C 215 369 234 374 250 366 L 260 396 L 260 439 C 251 448 240 446 234 436 C 221 416 211 395 204 357 Z","#17121B");
-            Shape(g,"M 252 365 C 278 373 295 368 305 355 C 307 384 290 412 279 433 C 271 442 263 447 250 445 C 242 438 246 425 251 412 Z","#17121B");
-            Line(g,"M 218 378 C 228 396 235 418 247 435 M 291 375 C 281 400 267 421 261 436","#615362",4);
-            Line(g,"M 220 379 L 236 414 M 289 379 L 276 406","#C2A9AD",1.3f);
-            Line(g,"M 208 365 C 221 376 236 378 249 372 M 255 372 C 275 377 294 370 302 362","#F0E6D8",5);
-            Lace(g,212,370,8,5,.9f);Lace(g,258,375,8,5.5f,-1.4f);
-            for(int i=0;i<7;i++){float y=381+i*7,x=225+i*3.2f,x2=285-i*3.7f;
-                Line(g,"M "+(x-5)+" "+y+" L "+(x+6)+" "+(y+6)+" M "+(x+5)+" "+y+" L "+(x-3)+" "+(y+6),"#AD324A",1.7f);
-                Line(g,"M "+(x2-5)+" "+y+" L "+(x2+3)+" "+(y+6)+" M "+(x2+5)+" "+y+" L "+(x2-6)+" "+(y+6),"#AD324A",1.7f);
-            }Bow(g,231,377,.23f);Bow(g,280,376,.23f);
-            Line(g,"M 237 440 L 255 442 M 253 442 L 274 436","#6F4851",2);
+    // MIHO_BOOT_ART
+    static void Boots(Graphics g,string dir,bool thin) {
+        FittedBoots(g,dir,thin,false,"#17121B","#615362","#F0E6D8");
+    }
+
+    static void BootOrnament(Graphics g) {
+        Lace(g,-12,-10,6,5);
+        for(int i=0;i<6;i++) {
+            var st=g.Save();
+            g.TranslateTransform(0,i*7);
+            Line(g,"M -6 0 L 6 6 M 6 0 L -6 6","#AD324A",2);
+            g.Restore(st);
         }
+        Bow(g,0,-5,.24f);
     }
     static void Collar(Graphics g,bool side) {
         Velvet(g,side?"M 227 219 L 235 190 L 251 205 L 270 211 L 287 232 L 255 236 Z":"M 220 224 L 230 190 L 248 209 L 264 209 L 282 190 L 293 224 L 276 238 L 237 238 Z");
@@ -164,7 +152,7 @@ public static class MihoLaetitiaArt {
         using(var high=new Bitmap(N*Scale,N*Scale,PixelFormat.Format32bppArgb)) {
             using(var g=Graphics.FromImage(high)) {
                 g.Clear(Color.Transparent);g.ScaleTransform(Scale,Scale);g.SmoothingMode=SmoothingMode.AntiAlias;g.PixelOffsetMode=PixelOffsetMode.HighQuality;
-                Boots(g,dir);if(dir=="south")Front(g,thin);else if(dir=="north")Back(g,thin);else Side(g,thin);
+                Boots(g,dir,thin);if(dir=="south")Front(g,thin);else if(dir=="north")Back(g,thin);else Side(g,thin);
             }
             var b=new Bitmap(N,N,PixelFormat.Format32bppArgb);
             using(var g=Graphics.FromImage(b)){g.InterpolationMode=InterpolationMode.HighQualityBicubic;g.PixelOffsetMode=PixelOffsetMode.HighQuality;g.DrawImage(high,new Rectangle(0,0,N,N));}return b;
@@ -181,7 +169,7 @@ public static class MihoLaetitiaArt {
             g.Clear(Color.Transparent);g.SmoothingMode=SmoothingMode.AntiAlias;g.PixelOffsetMode=PixelOffsetMode.HighQuality;
             float s=Math.Min(750f/box.Width,750f/box.Height);float w=box.Width*s,h=box.Height*s;
             g.TranslateTransform((810-w)/2,(810-h)/2);g.ScaleTransform(s,s);g.TranslateTransform(-box.X,-box.Y);
-            Boots(g,"south");Front(g,false);
+            Boots(g,"south",false);Front(g,false);
         }
         var icon=new Bitmap(270,270,PixelFormat.Format32bppArgb);using(var g=Graphics.FromImage(icon)){g.InterpolationMode=InterpolationMode.HighQualityBicubic;g.PixelOffsetMode=PixelOffsetMode.HighQuality;g.DrawImage(high,new Rectangle(0,0,270,270));}high.Dispose();return icon;
     }
@@ -267,6 +255,8 @@ public static class MihoLaetitiaArt {
     }
 }
 '@
+$boots = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'MihoBootArt.cs.txt') -Raw
+Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition ($artSource.Replace('// MIHO_BOOT_ART', $boots))
 $review = Join-Path $env:TEMP 'Miho-Laetitia-review.png'
 [MihoLaetitiaArt]::Run($Root, $review, $WorkshopBodyRoot)
 

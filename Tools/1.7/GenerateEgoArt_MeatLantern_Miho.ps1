@@ -1,7 +1,7 @@
 param([string]$Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path, [string]$WorkshopBodyRoot = '')
 $ErrorActionPreference = 'Stop'
 # Original procedural vector art. Workshop rasters are read only for optional QA.
-Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
+$artSource = @'
 using System;
 using System.IO;
 using System.Drawing;
@@ -107,32 +107,15 @@ public static class MihoMeatLanternArt {
         for(int i=0;i<4;i++)Fang(g,165+i*11,307+i*6,12+(i%2)*3,-25);
         Spike(g,162,289,-35);Spike(g,176,291,-17);Spike(g,191,298,2);g.Restore(s);
     }
-    static void Boots(Graphics g,string dir) {
-        // Opaque boot silhouettes retain the reference's proven real-body coverage.
-        if(dir=="east") {
-            var bSt=g.Save();g.TranslateTransform(216.5f,396);g.ScaleTransform(0.92f,1.00f);g.TranslateTransform(-218,-396);
-            Shape(g,"M 237 362 L 270 356 C 268 382 253 399 246 413 L 242 441 C 229 448 211 446 205 436 L 211 408 Z","#2B252A");
-            Chitin(g,"M 251 366 L 265 360 C 260 383 246 398 240 410 L 233 428 L 225 425 C 229 403 244 383 251 366 Z");
-            Shape(g,"M 197 359 C 207 371 222 374 244 363 C 243 384 228 399 226 416 C 227 426 240 435 242 443 C 227 450 203 448 196 436 C 190 421 187 402 191 388 Z","#2B252A");
-            Chitin(g,"M 204 375 C 214 380 224 379 234 374 C 229 389 214 405 214 421 L 222 437 C 211 433 201 420 201 406 Z");
-            Line(g,"M 198 389 L 230 395 M 198 402 L 220 408","#B88765",3);
-            Shape(g,"M 213 385 L 224 388 L 222 399 L 211 396 Z","#140A0C",1.2f);Bud(g,217,392,0.38f);
-            Line(g,"M 196 414 C 197 429 207 439 218 442","#9D7157",1.8f);
-            Chitin(g,"M 198 427 L 210 432 L 230 438 L 236 443 C 222 447 205 442 198 436 Z",1.6f);
-            g.Restore(bSt);
-        } else {
-            Shape(g,"M 204 357 C 215 369 234 374 250 366 L 260 396 L 260 439 C 251 448 240 446 234 436 C 221 416 211 395 204 357 Z","#2B252A");
-            Shape(g,"M 252 365 C 278 373 295 368 305 355 C 307 384 290 412 279 433 C 271 442 263 447 250 445 C 242 438 246 425 251 412 Z","#2B252A");
-            Chitin(g,"M 213 372 L 230 381 L 248 428 L 241 432 C 229 412 219 391 213 372 Z");
-            Chitin(g,"M 278 379 L 296 367 C 291 388 277 415 266 430 L 261 423 Z");
-            Line(g,"M 215 383 L 241 390 M 221 398 L 246 405 M 264 387 L 291 380 M 259 403 L 282 397","#9D7157",3.2f);
-            Shape(g,"M 229 382 L 240 384 L 239 395 L 228 393 Z","#140A0C",1.3f);
-            Shape(g,"M 272 381 L 283 379 L 282 390 L 271 392 Z","#140A0C",1.3f);
-            Bud(g,234,389,0.36f);Bud(g,277,385,0.36f);
-            Line(g,"M 217 378 L 238 425 M 291 377 L 270 419","#BC9777",1.3f);
-            Chitin(g,"M 236 428 L 249 431 L 256 439 L 248 442 L 239 437 Z",1.5f);
-            Chitin(g,"M 257 432 L 269 425 L 277 430 L 270 439 L 256 443 Z",1.5f);
-        }
+    // MIHO_BOOT_ART
+    static void Boots(Graphics g,string dir,bool thin) {
+        FittedBoots(g,dir,thin,true,"#2B252A","#9D7157","#B88765");
+    }
+
+    static void BootOrnament(Graphics g) {
+        Chitin(g,"M -13 -11 L 0 -6 L 12 -11 L 8 29 L 0 43 L -9 29 Z");
+        Line(g,"M -14 3 L 14 3 M -12 19 L 12 19","#B88765",4);
+        Bud(g,0,3,.36f);
     }
     static void Collar(Graphics g,bool side) {
         if(side) {
@@ -220,7 +203,7 @@ public static class MihoMeatLanternArt {
         using(var high=new Bitmap(N*Scale,N*Scale,PixelFormat.Format32bppArgb)) {
             using(var g=Graphics.FromImage(high)) {
                 g.Clear(Color.Transparent);g.ScaleTransform(Scale,Scale);g.SmoothingMode=SmoothingMode.AntiAlias;g.PixelOffsetMode=PixelOffsetMode.HighQuality;
-                Boots(g,dir);if(dir=="south")Front(g,thin);else if(dir=="north")Back(g,thin);else Side(g,thin);
+                Boots(g,dir,thin);if(dir=="south")Front(g,thin);else if(dir=="north")Back(g,thin);else Side(g,thin);
             }
             var b=new Bitmap(N,N,PixelFormat.Format32bppArgb);
             using(var g=Graphics.FromImage(b)){g.InterpolationMode=InterpolationMode.HighQualityBicubic;g.PixelOffsetMode=PixelOffsetMode.HighQuality;g.DrawImage(high,new Rectangle(0,0,N,N));}return b;
@@ -237,7 +220,7 @@ public static class MihoMeatLanternArt {
             g.Clear(Color.Transparent);g.SmoothingMode=SmoothingMode.AntiAlias;g.PixelOffsetMode=PixelOffsetMode.HighQuality;
             float s=Math.Min(750f/box.Width,750f/box.Height);float w=box.Width*s,h=box.Height*s;
             g.TranslateTransform((810-w)/2,(810-h)/2);g.ScaleTransform(s,s);g.TranslateTransform(-box.X,-box.Y);
-            Boots(g,"south");Front(g,false);
+            Boots(g,"south",false);Front(g,false);
         }
         var icon=new Bitmap(270,270,PixelFormat.Format32bppArgb);using(var g=Graphics.FromImage(icon)){g.InterpolationMode=InterpolationMode.HighQualityBicubic;g.PixelOffsetMode=PixelOffsetMode.HighQuality;g.DrawImage(high,new Rectangle(0,0,270,270));}high.Dispose();return icon;
     }
@@ -322,6 +305,8 @@ public static class MihoMeatLanternArt {
     }
 }
 '@
+$boots = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'MihoBootArt.cs.txt') -Raw
+Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition ($artSource.Replace('// MIHO_BOOT_ART', $boots))
 $review = Join-Path $env:TEMP 'Miho-MeatLantern-review.png'
 [MihoMeatLanternArt]::Run($Root, $review, $WorkshopBodyRoot)
 

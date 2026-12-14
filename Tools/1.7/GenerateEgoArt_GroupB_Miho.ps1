@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 # Original procedural C# GDI+ vector art at 3x supersampling.
 # Workshop rasters are strict QA-only inputs. Draw and Icon never read external images.
-Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
+$artSource = @'
 using System;
 using System.IO;
 using System.Drawing;
@@ -114,31 +114,24 @@ public static class MihoGroupBArt {
         if(Theme==2)Line(g,"M 158 301 L 173 307 L 169 314 L 183 318 L 187 329 L 196 325 L 203 335","#FF9A2B",2);
         g.Restore(st);
     }
-    static void Boots(Graphics g,string dir) {
-        bool side=dir=="east";string boot=Theme==0?"#FAFBFF":Theme==1?"#281342":"#17151D";var bSt=g.Save();if(side){g.TranslateTransform(216.5f,396);g.ScaleTransform(0.92f,1.00f);g.TranslateTransform(-218,-396);}
-        if(side) {
-            Shape(g,"M 237 362 L 270 356 C 268 382 253 399 246 413 L 242 441 C 229 448 211 446 205 436 L 211 408 Z",boot);
-            Shape(g,"M 197 359 C 207 371 222 374 244 363 C 243 384 228 399 226 416 C 227 426 240 435 242 443 C 227 450 203 448 196 436 C 190 421 187 402 191 388 Z",boot);
-            Line(g,"M 202 380 C 197 406 200 427 216 438 M 252 375 L 231 424",Theme==0?"#B8BFCE":Main,5);
-            Line(g,"M 198 365 C 213 376 228 372 240 368 M 245 364 L 265 360",Trim,4);
-        } else {
-            Shape(g,"M 204 357 C 215 369 234 374 250 366 L 260 396 L 260 439 C 251 448 240 446 234 436 C 221 416 211 395 204 357 Z",boot);
-            Shape(g,"M 252 365 C 278 373 295 368 305 355 C 307 384 290 412 279 433 C 271 442 263 447 250 445 C 242 438 246 425 251 412 Z",boot);
-            Line(g,"M 218 378 C 228 396 235 418 247 435 M 291 375 C 281 400 267 421 261 436",Theme==0?"#BCC1D2":Main,5);
-            Line(g,"M 208 365 C 221 376 236 378 249 372 M 255 372 C 275 377 294 370 302 362",Trim,4);
-        }
-        for(int leg=0;leg<2;leg++)for(int i=0;i<4;i++) {
-            float y=382+i*12,x=side?(leg==0?214:251-i*5):(leg==0?225+i*5:287-i*6);
+    // MIHO_BOOT_ART
+    static void Boots(Graphics g,string dir,bool thin) {
+        FittedBoots(g,dir,thin,false,Theme==0?"#FAFBFF":Theme==1?"#281342":"#17151D",Theme==0?"#BCC1D2":Main,Trim);
+    }
+
+    static void BootOrnament(Graphics g) {
+        for(int i=0;i<4;i++) {
+            var st=g.Save();
+            g.TranslateTransform(0,i*11);
             if(Theme<2) {
-                Line(g,"M "+(x-9)+" "+y+" L "+(x+10)+" "+(y-3),Trim,5);
-                Shape(g,"M "+(x-3)+" "+(y-5)+" L "+(x+4)+" "+(y-6)+" L "+(x+4)+" "+(y+1)+" L "+(x-3)+" "+(y+2)+" Z","#E3BA59",1.1f);
+                Line(g,"M -10 1 L 10 -1",Trim,5);
+                Shape(g,"M -4 -3 L 4 -4 L 4 3 L -4 4 Z","#E3BA59",1.1f);
             } else {
-                Line(g,"M "+(x-5)+" "+y+" L "+(x+6)+" "+(y+9)+" M "+(x+6)+" "+y+" L "+(x-5)+" "+(y+9),"#E84C21",2.2f);
-                Line(g,"M "+x+" "+y+" L "+(x+4)+" "+(y+5),"#FFBD48",1);
+                Line(g,"M -5 0 L 6 9 M 6 0 L -5 9","#E84C21",2.2f);
+                Line(g,"M 0 0 L 4 5","#FFBD48",1);
             }
+            g.Restore(st);
         }
-        Line(g,side?"M 201 387 C 199 406 204 427 216 437":"M 219 379 L 235 415 M 290 378 L 277 410",Theme==2?"#AA6C5A":"#FFFFFF",1.6f);
-        Line(g,side?"M 199 437 C 210 448 230 447 239 443":"M 237 440 L 255 442 M 253 442 L 274 436",Trim,3);g.Restore(bSt);
     }
     static void Collar(Graphics g,bool side) {
         string p=side?"M 227 219 L 235 190 L 251 205 L 270 211 L 287 232 L 255 236 Z":"M 220 224 L 230 190 L 248 209 L 264 209 L 282 190 L 293 224 L 276 238 L 237 238 Z";
@@ -234,7 +227,7 @@ public static class MihoGroupBArt {
         using(var high=new Bitmap(N*Scale,N*Scale,PixelFormat.Format32bppArgb)) {
             using(var g=Graphics.FromImage(high)) {
                 g.Clear(Color.Transparent);g.ScaleTransform(Scale,Scale);g.SmoothingMode=SmoothingMode.AntiAlias;g.PixelOffsetMode=PixelOffsetMode.HighQuality;
-                Boots(g,dir);if(dir=="south")Front(g,thin);else if(dir=="north")Back(g,thin);else Side(g,thin);
+                Boots(g,dir,thin);if(dir=="south")Front(g,thin);else if(dir=="north")Back(g,thin);else Side(g,thin);
             }
             var b=new Bitmap(N,N,PixelFormat.Format32bppArgb);
             using(var g=Graphics.FromImage(b)){g.InterpolationMode=InterpolationMode.HighQualityBicubic;g.PixelOffsetMode=PixelOffsetMode.HighQuality;g.DrawImage(high,new Rectangle(0,0,N,N));}return b;
@@ -251,7 +244,7 @@ public static class MihoGroupBArt {
             g.Clear(Color.Transparent);g.SmoothingMode=SmoothingMode.AntiAlias;g.PixelOffsetMode=PixelOffsetMode.HighQuality;
             float s=Math.Min(750f/box.Width,750f/box.Height);float w=box.Width*s,h=box.Height*s;
             g.TranslateTransform((810-w)/2,(810-h)/2);g.ScaleTransform(s,s);g.TranslateTransform(-box.X,-box.Y);
-            Boots(g,"south");Front(g,false);
+            Boots(g,"south",false);Front(g,false);
         }
         var icon=new Bitmap(270,270,PixelFormat.Format32bppArgb);using(var g=Graphics.FromImage(icon)){g.InterpolationMode=InterpolationMode.HighQualityBicubic;g.PixelOffsetMode=PixelOffsetMode.HighQuality;g.DrawImage(high,new Rectangle(0,0,270,270));}high.Dispose();return icon;
     }
@@ -334,5 +327,7 @@ public static class MihoGroupBArt {
     }
 }
 '@
+$boots = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'MihoBootArt.cs.txt') -Raw
+Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition ($artSource.Replace('// MIHO_BOOT_ART', $boots))
 $review = Join-Path $env:TEMP 'Miho-GroupB-review.png'
 [MihoGroupBArt]::Run($Root, $review, $WorkshopBodyRoot)

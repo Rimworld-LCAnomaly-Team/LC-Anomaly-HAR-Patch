@@ -1,7 +1,7 @@
 ﻿param([string]$Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path, [string]$WorkshopBodyRoot = '')
 $ErrorActionPreference = 'Stop'
 # Original procedural GDI+ art at 3x SSAA; external body rasters are read only for strict QA and PSD-layer review.
-Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
+$artSource = @'
 using System;
 using System.IO;
 using System.Drawing;
@@ -152,25 +152,13 @@ public static class MihoGroupEArt {
         }
         g.Restore(st);
     }
-    static void Boots(Graphics g,string dir) {
-        bool side=dir=="east";string boot="#25212D";var bSt=g.Save();if(side){g.TranslateTransform(216.5f,396);g.ScaleTransform(0.92f,1.00f);g.TranslateTransform(-218,-396);}
-        if(side) {
-            Shape(g,"M 237 362 L 270 356 C 268 382 253 399 246 413 L 242 441 C 229 448 211 446 205 436 L 211 408 Z",boot);
-            Line(g,"M 251 375 L 231 424",Theme==2?"#C51E43":Main,8);BootDetail(g,250,383,28);
-            Shape(g,"M 197 359 C 207 371 222 374 244 363 C 243 384 228 399 226 416 C 227 426 240 435 242 443 C 227 450 203 448 196 436 C 190 421 187 402 191 388 Z",boot);
-            Line(g,"M 201 380 C 197 406 200 427 216 438",Theme==2?"#C51E43":Main,8);
-            Line(g,"M 204 383 C 202 402 205 418 211 426",Theme==2?"#FFFFFF":"#94A2B8",1.7f);
-            Line(g,"M 198 365 C 213 376 228 372 240 368 M 245 364 L 265 360",Trim,4);BootDetail(g,219,386,-10);
-        } else {
-            Shape(g,"M 204 357 C 215 369 234 374 250 366 L 260 396 L 260 439 C 251 448 240 446 234 436 C 221 416 211 395 204 357 Z",boot);
-            Shape(g,"M 252 365 C 278 373 295 368 305 355 C 307 384 290 412 279 433 C 271 442 263 447 250 445 C 242 438 246 425 251 412 Z",boot);
-            Line(g,"M 218 378 C 228 396 235 418 247 435 M 291 375 C 281 400 267 421 261 436",Theme==2?"#C51E43":Main,8);
-            Line(g,"M 220 379 L 236 414 M 289 379 L 276 406",Theme==2?"#FFFFFF":"#94A2B8",1.6f);
-            Line(g,"M 208 365 C 221 376 236 378 249 372 M 255 372 C 275 377 294 370 302 362",Trim,4);
-            BootDetail(g,229,385,-21);BootDetail(g,282,383,24);
-        }
-        if(Theme==1)Line(g,side?"M 199 377 C 192 407 201 429 216 438 M 255 373 L 236 423":"M 215 377 C 225 398 234 422 246 435 M 295 375 C 286 398 272 424 262 435","#C82447",2.5f);
-        Line(g,side?"M 199 437 C 210 448 230 447 239 443":"M 237 440 L 255 442 M 253 442 L 274 436",Theme==1?Main:Trim,2.4f);g.Restore(bSt);
+    // MIHO_BOOT_ART
+    static void Boots(Graphics g,string dir,bool thin) {
+        FittedBoots(g,dir,thin,Theme==1,"#25212D",Main,Trim);
+    }
+
+    static void BootOrnament(Graphics g) {
+        BootDetail(g,0,0,0);
     }
 
     static void Collar(Graphics g,bool side) {
@@ -267,7 +255,7 @@ public static class MihoGroupEArt {
         using(var high=new Bitmap(N*Scale,N*Scale,PixelFormat.Format32bppArgb)) {
             using(var g=Graphics.FromImage(high)) {
                 g.Clear(Color.Transparent);g.ScaleTransform(Scale,Scale);g.SmoothingMode=SmoothingMode.AntiAlias;g.PixelOffsetMode=PixelOffsetMode.HighQuality;
-                Boots(g,dir);if(dir=="south")Front(g,thin);else if(dir=="north")Back(g,thin);else Side(g,thin);
+                Boots(g,dir,thin);if(dir=="south")Front(g,thin);else if(dir=="north")Back(g,thin);else Side(g,thin);
             }
             var b=new Bitmap(N,N,PixelFormat.Format32bppArgb);
             using(var g=Graphics.FromImage(b)){g.InterpolationMode=InterpolationMode.HighQualityBicubic;g.PixelOffsetMode=PixelOffsetMode.HighQuality;g.DrawImage(high,new Rectangle(0,0,N,N));}return b;
@@ -284,7 +272,7 @@ public static class MihoGroupEArt {
             g.Clear(Color.Transparent);g.SmoothingMode=SmoothingMode.AntiAlias;g.PixelOffsetMode=PixelOffsetMode.HighQuality;
             float s=Math.Min(750f/box.Width,750f/box.Height);float w=box.Width*s,h=box.Height*s;
             g.TranslateTransform((810-w)/2,(810-h)/2);g.ScaleTransform(s,s);g.TranslateTransform(-box.X,-box.Y);
-            Boots(g,"south");Front(g,false);
+            Boots(g,"south",false);Front(g,false);
         }
         var icon=new Bitmap(270,270,PixelFormat.Format32bppArgb);using(var g=Graphics.FromImage(icon)){g.InterpolationMode=InterpolationMode.HighQualityBicubic;g.PixelOffsetMode=PixelOffsetMode.HighQuality;g.DrawImage(high,new Rectangle(0,0,270,270));}high.Dispose();return icon;
     }
@@ -385,6 +373,8 @@ public static class MihoGroupEArt {
     }
 }
 '@
+$boots = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'MihoBootArt.cs.txt') -Raw
+Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition ($artSource.Replace('// MIHO_BOOT_ART', $boots))
 $review = Join-Path $env:TEMP 'Miho-GroupE-review.png'
 [MihoGroupEArt]::Run($Root, $review, $WorkshopBodyRoot)
 

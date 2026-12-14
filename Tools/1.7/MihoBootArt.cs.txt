@@ -1,0 +1,57 @@
+    // Coordinates follow the 512px Miho body. North has identical legs on both builds.
+    static void FittedBoots(Graphics g,string dir,bool thin,bool armored,string leather,string panel,string trim) {
+        bool side=dir=="east", back=dir=="north";
+        string outline, cuff, seam, sole, piping;
+        if(side) {
+            outline=(thin?"M 200 358 C 201 376 200 377 195 386 ":"M 197 358 C 201 369 203 374 195 386 ")+
+                "C 189 398 190 415 196 430 C 200 442 211 446 222 443 C 234 439 225 424 229 411 "+
+                "C 234 393 262 379 269 357 C 259 361 249 361 241 363 C 224 369 211 366 202 358 Z";
+            cuff="M 204 365 C 218 374 230 370 240 367 L 260 363";
+            seam="M 241 364 C 238 385 216 401 223 428 L 226 437";
+            sole="M 201 432 C 208 440 217 441 227 437";
+            piping="M 207 378 C 196 400 195 414 207 430 M 250 371 L 234 392";
+        } else if(back) {
+            outline="M 204 357 C 212 385 224 393 230 414 L 234 425 C 239 436 247 442 257 441 "+
+                "C 267 437 278 432 282 424 C 288 398 302 381 309 357 C 291 362 277 367 255 363 C 240 367 218 362 204 357 Z";
+            cuff="M 211 364 C 224 370 239 371 253 368 M 259 368 C 274 371 290 367 303 363";
+            seam="M 255 363 C 260 387 260 405 254 421 L 257 441";
+            sole="M 240 429 L 254 435 M 258 435 L 276 427";
+            piping="M 222 374 L 246 424 M 291 374 L 268 424";
+        } else {
+            outline=(thin?"M 206 357 C 218 389 230 414 238 426 ":"M 206 357 C 218 391 231 406 238 426 ")+
+                "C 246 438 246 443 256 443 C 267 443 275 438 279 427 "+
+                (thin?"C 288 402 297 384 307 356 ":"C 285 403 291 396 296 386 C 299 375 302 366 307 356 ")+
+                "C 292 367 273 370 253 364 C 235 370 219 366 206 357 Z";
+            cuff="M 213 365 C 225 372 239 373 251 369 M 256 369 C 272 374 291 370 301 364";
+            seam="M 253 364 C 255 391 261 398 256 416 C 253 426 251 434 255 443";
+            sole="M 244 434 L 252 438 M 257 438 C 264 438 271 434 274 430";
+            piping="M 221 377 C 228 393 237 410 245 427 M 293 376 L 270 426";
+        }
+        // Extend the shell under the ink to give plated sets a thicker silhouette.
+        Shape(g,outline,leather,armored?11:5);
+        if(armored) Line(g,outline,leather,4);
+        var state=g.Save();
+        using(var path=Path(outline)) g.SetClip(path,CombineMode.Intersect);
+        Line(g,piping,panel,6);
+        Line(g,piping,"#938696",1.25f);
+        Line(g,cuff,trim,4);
+        if(side) {
+            BootPanel(g,218,384,17,.88f);
+        } else {
+            BootPanel(g,235,385,-20,.82f);
+            BootPanel(g,278,385,20,.82f);
+        }
+        Line(g,seam,"#140A0C",3);
+        Line(g,sole,trim,2.2f);
+        g.Restore(state);
+        if(!armored) Shape(g,outline,null,2);
+    }
+
+    static void BootPanel(Graphics g,float x,float y,float angle,float width) {
+        var state=g.Save();
+        g.TranslateTransform(x,y);
+        g.RotateTransform(angle);
+        g.ScaleTransform(width,.94f);
+        BootOrnament(g);
+        g.Restore(state);
+    }
