@@ -7,8 +7,92 @@
     <allowWear>true</allowWear>
     <entries>
       <li>
+        <apparelDefName>Apparel_OneSinSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/OneSin/Kiiro/Apparel/OneSinSuit</wornGraphicPath>
+      </li>
+      <li>
         <apparelDefName>Apparel_MeatLanternSuit</apparelDefName>
         <wornGraphicPath>Anomaly/MeatLantern/Kiiro/Apparel/MeatLanternSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_LaetitiaSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/Laetitia/Kiiro/Apparel/LaetitiaSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_NothingThereSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/NothingThere/Kiiro/Apparel/NothingThereSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_BurrowingHeavenSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/BurrowingHeaven/Kiiro/Apparel/BurrowingHeavenSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_FairyFestivalSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/FairyFestival/Kiiro/Apparel/FairyFestivalSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_WellCheersSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/WellCheers/Kiiro/Apparel/WellCheersSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_PunishingBirdSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/PunishingBird/Kiiro/Apparel/PunishingBirdSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_VoidDreamSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/VoidDream/Kiiro/Apparel/VoidDreamSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_ScorchedGirlSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/ScorchedGirl/Kiiro/Apparel/ScorchedGirlSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_DerFreischutzSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/DerFreischutz/Kiiro/Apparel/DerFreischutzSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_FuneralOfDeadButterfliesSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/FuneralOfDeadButterflies/Kiiro/Apparel/FuneralOfDeadButterfliesSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_SnowQueenSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/SnowQueen/Kiiro/Apparel/SnowQueenSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_AllAroundHelperSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/AllAroundHelper/Kiiro/Apparel/AllAroundHelperSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_JudgementBirdSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/JudgementBird/Kiiro/Apparel/JudgementBirdSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_BigBirdSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/BigBird/Kiiro/Apparel/BigBirdSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_LittleRedRidingHoodedMercenarySuit</apparelDefName>
+        <wornGraphicPath>Anomaly/LittleRedRidingHoodedMercenary/Kiiro/Apparel/LittleRedRidingHoodedMercenarySuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_SchadenfreudeSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/Schadenfreude/Kiiro/Apparel/SchadenfreudeSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_PpodaeSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/Ppodae/Kiiro/Apparel/PpodaeSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_WarmHeartedWoodsmanSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/WarmHeartedWoodsman/Kiiro/Apparel/WarmHeartedWoodsmanSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_FragmentOfTheUniverseSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/FragmentOfTheUniverse/Kiiro/Apparel/FragmentOfTheUniverseSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_ScarecrowSearchingForWisdomSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/ScarecrowSearchingForWisdom/Kiiro/Apparel/ScarecrowSearchingForWisdomSuit</wornGraphicPath>
       </li>
       <li>
         <apparelDefName>Accessory_MeatLantern</apparelDefName>

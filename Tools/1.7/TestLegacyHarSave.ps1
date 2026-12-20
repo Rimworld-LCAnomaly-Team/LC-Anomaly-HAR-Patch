@@ -20,16 +20,35 @@ $next = $game.SelectSingleNode('uniqueIDsManager/nextThingID')
 if (!$pawn -or !$next) { throw 'The fixture requires a loaded 1.7 map with a spawned pawn.' }
 [void][IO.Directory]::CreateDirectory($out)
 
-# Try every retired name against the current 22 Miho routes plus the 3 historical Kiiro/Milira entries.
-$oldNames = foreach ($race in 'Miho','Kiiro','Milira') {
-    $file = Join-Path $PSScriptRoot "../../HAR/1.7/$race/Defs/RaceApparelGraphics_$race.xml"
-    $routes = [xml](Get-Content -LiteralPath $file -Raw)
-    foreach ($entry in $routes.SelectNodes('//apparelDefName')) {
-        if ($race -eq 'Miho' -and $entry.InnerText -eq 'Accessory_MeatLantern') { continue }
-        "$($entry.InnerText)_$race"
-    }
-}
-if ($oldNames.Count -ne 25) { throw 'Unexpected legacy coverage.' }
+# Exact independent ThingDefs removed in 2d37252. New graphic routes do not create legacy items.
+$oldNames = @(
+    'Accessory_MeatLantern_Kiiro'
+    'Apparel_MeatLanternSuit_Kiiro'
+    'Apparel_AllAroundHelperSuit_Miho'
+    'Apparel_BigBirdSuit_Miho'
+    'Apparel_BurrowingHeavenSuit_Miho'
+    'Apparel_DerFreischutzSuit_Miho'
+    'Apparel_FairyFestivalSuit_Miho'
+    'Apparel_FragmentOfTheUniverseSuit_Miho'
+    'Apparel_FuneralOfDeadButterfliesSuit_Miho'
+    'Apparel_JudgementBirdSuit_Miho'
+    'Apparel_LaetitiaSuit_Miho'
+    'Apparel_LittleRedRidingHoodedMercenarySuit_Miho'
+    'Apparel_MeatLanternSuit_Miho'
+    'Apparel_NothingThereSuit_Miho'
+    'Apparel_OneSinSuit_Miho'
+    'Apparel_PpodaeSuit_Miho'
+    'Apparel_PunishingBirdSuit_Miho'
+    'Apparel_ScarecrowSearchingForWisdomSuit_Miho'
+    'Apparel_SchadenfreudeSuit_Miho'
+    'Apparel_ScorchedGirlSuit_Miho'
+    'Apparel_SnowQueenSuit_Miho'
+    'Apparel_VoidDreamSuit_Miho'
+    'Apparel_WarmHeartedWoodsmanSuit_Miho'
+    'Apparel_WellCheersSuit_Miho'
+    'Apparel_MeatLanternSuit_Milira'
+)
+if (($oldNames | Sort-Object -Unique).Count -ne 25) { throw 'Unexpected legacy coverage.' }
 $examples = foreach ($old in $oldNames) { "<li><def>$old</def><id>$($old)555</id><target>Thing_$($old)555</target></li>" }
 $sample = Join-Path $out 'Names.rws'
 $fixed = Join-Path $out 'ConvertedNames.rws'
@@ -43,6 +62,23 @@ for ($i = 0; $i -lt $oldNames.Count; $i++) {
     if ($entry.def -cne $expect -or $entry.id -cne "$($expect)555" -or $entry.target -cne "Thing_$($expect)555") {
         throw "Mapping mismatch for $expect"
     }
+}
+
+# Neither current shared suits nor similarly named items from other mods should be rewritten.
+$unrelated = foreach ($race in 'Kiiro','Milira') {
+    $file = Join-Path $PSScriptRoot "../../HAR/1.7/$race/Defs/RaceApparelGraphics_$race.xml"
+    $routes = [xml](Get-Content -LiteralPath $file -Raw)
+    foreach ($entry in $routes.SelectNodes('//apparelDefName[starts-with(., "Apparel_")]')) {
+        $name = $entry.InnerText
+        if ("${name}_$race" -cin $oldNames) { continue }
+        "<li><def>$name</def><id>${name}777</id><target>Thing_${name}777</target></li>"
+        "<li><def>${name}_$race</def><id>${name}_${race}888</id><target>Thing_${name}_${race}888</target></li>"
+    }
+}
+$current = Join-Path $out 'Current.rws'
+"<savegame><meta><gameVersion>1.7.0</gameVersion></meta><game>$unrelated</game></savegame>" | Set-Content -LiteralPath $current
+if ($unrelated.Count -ne 84 -or (& $convert -InputPath $current).Changed) {
+    throw 'The 42 new garment routes must not expand legacy migration.'
 }
 
 # Separate XML-only fixture. Stockpiled items live in map.things. Caravan pawns are references

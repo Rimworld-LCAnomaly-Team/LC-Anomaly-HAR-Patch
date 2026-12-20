@@ -7,8 +7,92 @@
     <allowWear>true</allowWear>
     <entries>
       <li>
+        <apparelDefName>Apparel_OneSinSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/OneSin/Milira/Apparel/OneSinSuit</wornGraphicPath>
+      </li>
+      <li>
         <apparelDefName>Apparel_MeatLanternSuit</apparelDefName>
         <wornGraphicPath>Anomaly/MeatLantern/Milira/Apparel/MeatLanternSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_LaetitiaSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/Laetitia/Milira/Apparel/LaetitiaSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_NothingThereSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/NothingThere/Milira/Apparel/NothingThereSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_BurrowingHeavenSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/BurrowingHeaven/Milira/Apparel/BurrowingHeavenSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_FairyFestivalSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/FairyFestival/Milira/Apparel/FairyFestivalSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_WellCheersSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/WellCheers/Milira/Apparel/WellCheersSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_PunishingBirdSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/PunishingBird/Milira/Apparel/PunishingBirdSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_VoidDreamSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/VoidDream/Milira/Apparel/VoidDreamSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_ScorchedGirlSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/ScorchedGirl/Milira/Apparel/ScorchedGirlSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_DerFreischutzSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/DerFreischutz/Milira/Apparel/DerFreischutzSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_FuneralOfDeadButterfliesSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/FuneralOfDeadButterflies/Milira/Apparel/FuneralOfDeadButterfliesSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_SnowQueenSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/SnowQueen/Milira/Apparel/SnowQueenSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_AllAroundHelperSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/AllAroundHelper/Milira/Apparel/AllAroundHelperSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_JudgementBirdSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/JudgementBird/Milira/Apparel/JudgementBirdSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_BigBirdSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/BigBird/Milira/Apparel/BigBirdSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_LittleRedRidingHoodedMercenarySuit</apparelDefName>
+        <wornGraphicPath>Anomaly/LittleRedRidingHoodedMercenary/Milira/Apparel/LittleRedRidingHoodedMercenarySuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_SchadenfreudeSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/Schadenfreude/Milira/Apparel/SchadenfreudeSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_PpodaeSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/Ppodae/Milira/Apparel/PpodaeSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_WarmHeartedWoodsmanSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/WarmHeartedWoodsman/Milira/Apparel/WarmHeartedWoodsmanSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_FragmentOfTheUniverseSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/FragmentOfTheUniverse/Milira/Apparel/FragmentOfTheUniverseSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_ScarecrowSearchingForWisdomSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/ScarecrowSearchingForWisdom/Milira/Apparel/ScarecrowSearchingForWisdomSuit</wornGraphicPath>
       </li>
     </entries>
   </LCAnomalyCore.Defs.RaceApparelGraphicDef>
