@@ -6,18 +6,26 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Pure race texture pack providing tailored E.G.O apparel and accessory graphics for supported alien races via LC Anomaly Core's automatic race graphic routing.</description>
-  <url>https://github.com/DarthCY-K/LC-Anomaly-HAR-Patch</url>
+  <description>Optional race-specific E.G.O graphics for RimWorld 1.7. Load after LC Anomaly Core, LC Abnormalities and your chosen race mods. Equip the standard items directly.
+
+Monolyn (Thin) – 22 suits.
+Miho (Female and Thin) – 22 suits and the Meat Lantern accessory. Experimental with the current Miho release for 1.6.
+Kiiro (Female) – Meat Lantern suit and accessory only.
+Milira (Female) – Meat Lantern suit only.
+
+This patch adds no DLC requirement. Each race keeps its own dependencies. For saves using the retired E.G.O conversion bench or race-specific item definitions, see the migration instructions in the repository before updating.</description>
+  <url>https://github.com/Rimworld-LCAnomaly-Team/LC-Anomaly-HAR-Patch</url>
   <modDependencies>
     <li>
       <packageId>DarthCY.LC.AnomalyCore</packageId>
       <displayName>LC Anomaly Core</displayName>
-      <downloadUrl>https://github.com/DarthCY-K/LC-Anomaly-Core/releases/latest</downloadUrl>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3303880557</steamWorkshopUrl>
+      <downloadUrl>https://github.com/Rimworld-LCAnomaly-Team/LC-Anomaly-Core</downloadUrl>
     </li>
     <li>
       <packageId>DarthCY.LC.Abnormalities</packageId>
       <displayName>LC Abnormalities</displayName>
-      <downloadUrl>https://github.com/DarthCY-K/LC-Anomaly-Core/releases/latest</downloadUrl>
+      <downloadUrl>https://github.com/Rimworld-LCAnomaly-Team/LC-Abnormalities</downloadUrl>
     </li>
   </modDependencies>
   <loadAfter>
