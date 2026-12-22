@@ -10,12 +10,12 @@ RimWorld 1.7 的可选种族贴图包。安装后直接装备 LC Abnormalities �
 
 | 种族 | 专属体型 | 专属服装 | 专属饰品 | 上游依赖与适配边界 |
 | --- | --- | --- | --- | --- |
-| Monolyn | Thin | 22 套 | 无 | 上游已有 1.7 版。部分版本存在神名和音效引用警告，禁用 Anomaly 时还可能引用缺失的 DLC 定义 |
-| Miho | Female、Thin | 22 套 | 肉食提灯 | 实验性支持。测试使用的本体 2816826107 仅声明支持到 1.6，需要 Royalty、Ideology、Biotech |
-| Kiiro | Female | 22 套 | 肉食提灯 | 需要 Ancot Library |
-| Milira | Female | 22 套 | 无 | 需要 Ancot Library、Royalty、Biotech |
+| Monolyn | Thin | 30 套 | 薄暮 | 上游已有 1.7 版。部分版本存在神名和音效引用警告，禁用 Anomaly 时还可能引用缺失的 DLC 定义 |
+| Miho | Female、Thin | 30 套 | 肉食提灯、薄暮 | 实验性支持。测试使用的本体 2816826107 仅声明支持到 1.6，需要 Royalty、Ideology、Biotech |
+| Kiiro | Female | 30 套 | 肉食提灯、薄暮 | 需要 Ancot Library |
+| Milira | Female | 30 套 | 薄暮 | 需要 Ancot Library、Royalty、Biotech |
 
-四族各支持 22 套防具，Miho 和 Kiiro 另有肉食提灯饰品，共 90 条种族装备对应关系。五种种族与体型组合使用 330 张防具贴图，另有 6 张饰品贴图，共 336 张。每件装备提供南、东、北三个方向，西向镜像东向。
+四族各支持 30 套防具和薄暮饰品，Miho 和 Kiiro 另有肉食提灯饰品，共 126 条种族装备对应关系。五种种族与体型组合使用 450 张防具贴图，另有 18 张饰品贴图，共 468 张。每件装备提供南、东、北三个方向，西向镜像东向。
 
 未找到匹配体型时，Monolyn 回退至 Thin，其余三族回退至 Female。专属穿戴许可仅对表内装备生效，其他物品沿用原有穿戴限制和绘制规则。Kiiro 与 Milira 的其余饰品仍受种族白名单限制。
 

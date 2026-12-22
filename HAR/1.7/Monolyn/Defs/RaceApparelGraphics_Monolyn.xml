@@ -94,6 +94,42 @@
         <apparelDefName>Apparel_ScarecrowSearchingForWisdomSuit</apparelDefName>
         <wornGraphicPath>Anomaly/ScarecrowSearchingForWisdom/Monolyn/Apparel/ScarecrowSearchingForWisdomSuit</wornGraphicPath>
       </li>
+      <li>
+        <apparelDefName>Apparel_ApocalypseBirdSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/ApocalypseBird/Monolyn/Apparel/ApocalypseBirdSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_MeltingLoveSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/MeltingLove/Monolyn/Apparel/MeltingLoveSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_ArmyInBlackSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/ArmyInBlack/Monolyn/Apparel/ArmyInBlackSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_KingOfGreedSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/KingOfGreed/Monolyn/Apparel/KingOfGreedSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_KnightOfDespairSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/KnightOfDespair/Monolyn/Apparel/KnightOfDespairSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_QueenOfHatredSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/QueenOfHatred/Monolyn/Apparel/QueenOfHatredSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_BigBadWolfSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/BigBadWolf/Monolyn/Apparel/BigBadWolfSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_MountainOfSmilingBodiesSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/MountainOfSmilingBodies/Monolyn/Apparel/MountainOfSmilingBodiesSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Accessory_ApocalypseBird</apparelDefName>
+        <wornGraphicPath>Anomaly/ApocalypseBird/Monolyn/Accessory/BossBirdWing</wornGraphicPath>
+      </li>
     </entries>
   </LCAnomalyCore.Defs.RaceApparelGraphicDef>
 </Defs>

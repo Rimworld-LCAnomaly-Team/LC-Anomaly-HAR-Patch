@@ -94,6 +94,42 @@
         <apparelDefName>Apparel_ScarecrowSearchingForWisdomSuit</apparelDefName>
         <wornGraphicPath>Anomaly/ScarecrowSearchingForWisdom/Milira/Apparel/ScarecrowSearchingForWisdomSuit</wornGraphicPath>
       </li>
+      <li>
+        <apparelDefName>Apparel_ApocalypseBirdSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/ApocalypseBird/Milira/Apparel/ApocalypseBirdSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_MeltingLoveSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/MeltingLove/Milira/Apparel/MeltingLoveSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_ArmyInBlackSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/ArmyInBlack/Milira/Apparel/ArmyInBlackSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_KingOfGreedSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/KingOfGreed/Milira/Apparel/KingOfGreedSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_KnightOfDespairSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/KnightOfDespair/Milira/Apparel/KnightOfDespairSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_QueenOfHatredSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/QueenOfHatred/Milira/Apparel/QueenOfHatredSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_BigBadWolfSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/BigBadWolf/Milira/Apparel/BigBadWolfSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_MountainOfSmilingBodiesSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/MountainOfSmilingBodies/Milira/Apparel/MountainOfSmilingBodiesSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Accessory_ApocalypseBird</apparelDefName>
+        <wornGraphicPath>Anomaly/ApocalypseBird/Milira/Accessory/BossBirdWing</wornGraphicPath>
+      </li>
     </entries>
   </LCAnomalyCore.Defs.RaceApparelGraphicDef>
 </Defs>

@@ -98,6 +98,42 @@
         <apparelDefName>Accessory_MeatLantern</apparelDefName>
         <wornGraphicPath>Anomaly/MeatLantern/Kiiro/Accessory/MeatLanternAccessory</wornGraphicPath>
       </li>
+      <li>
+        <apparelDefName>Apparel_ApocalypseBirdSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/ApocalypseBird/Kiiro/Apparel/ApocalypseBirdSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_MeltingLoveSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/MeltingLove/Kiiro/Apparel/MeltingLoveSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_ArmyInBlackSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/ArmyInBlack/Kiiro/Apparel/ArmyInBlackSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_KingOfGreedSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/KingOfGreed/Kiiro/Apparel/KingOfGreedSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_KnightOfDespairSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/KnightOfDespair/Kiiro/Apparel/KnightOfDespairSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_QueenOfHatredSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/QueenOfHatred/Kiiro/Apparel/QueenOfHatredSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_BigBadWolfSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/BigBadWolf/Kiiro/Apparel/BigBadWolfSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Apparel_MountainOfSmilingBodiesSuit</apparelDefName>
+        <wornGraphicPath>Anomaly/MountainOfSmilingBodies/Kiiro/Apparel/MountainOfSmilingBodiesSuit</wornGraphicPath>
+      </li>
+      <li>
+        <apparelDefName>Accessory_ApocalypseBird</apparelDefName>
+        <wornGraphicPath>Anomaly/ApocalypseBird/Kiiro/Accessory/BossBirdWing</wornGraphicPath>
+      </li>
     </entries>
   </LCAnomalyCore.Defs.RaceApparelGraphicDef>
 </Defs>
