@@ -8,10 +8,9 @@
   </supportedVersions>
   <description>Optional race-specific E.G.O graphics for RimWorld 1.7. Load after LC Anomaly Core, LC Abnormalities and your chosen race mods. Equip the standard items directly.
 
-Monolyn (Thin) – 22 suits.
-Miho (Female and Thin) – 22 suits and the Meat Lantern accessory. Experimental with the current Miho release for 1.6.
-Kiiro (Female) – 22 suits and the Meat Lantern accessory.
-Milira (Female) – 22 suits.
+All four races have graphics for 62 suits, the Standard Training badge and the Twilight and Paradise Lost wings. The two wings can be worn together. Miho and Kiiro also have dedicated Meat Lantern accessory graphics. Miho and Monolyn each have 20 additional gift graphics, including Our Galaxy, Syrinx, Christmas and Pleasure.
+
+Supported body types include Monolyn Thin, Miho Female and Thin, Kiiro Female and Milira Female. Miho support remains experimental with the 1.6 release.
 
 This patch adds no DLC requirement. Each race keeps its own dependencies. For saves using the retired E.G.O conversion bench or race-specific item definitions, see the migration instructions in the repository before updating.</description>
   <url>https://github.com/Rimworld-LCAnomaly-Team/LC-Anomaly-HAR-Patch</url>
