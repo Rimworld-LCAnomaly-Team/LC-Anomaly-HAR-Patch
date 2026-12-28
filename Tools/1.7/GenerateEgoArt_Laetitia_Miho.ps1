@@ -213,7 +213,7 @@ public static class MihoLaetitiaArt {
         }return result;
     }
     public static void Run(string root,string review,string workshop) {
-        string dest=System.IO.Path.Combine(root,@"Cont\Textures\Anomaly\Laetitia\Miho\Apparel");Directory.CreateDirectory(dest);
+        string dest=System.IO.Path.Combine(root,@"ArtSource\Cont\Textures\Anomaly\Laetitia\Miho\Apparel");Directory.CreateDirectory(dest);
         if(String.IsNullOrEmpty(workshop))workshop=System.IO.Path.GetFullPath(System.IO.Path.Combine(root,@"..\..\..\..\workshop\content\294100\2816826107\Cont\Textures\Miho\Body"));
         int failures=0;
         foreach(string body in new[]{"Female","Thin"})foreach(string dir in new[]{"south","north","east"}) {

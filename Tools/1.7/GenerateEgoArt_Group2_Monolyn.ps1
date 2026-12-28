@@ -189,7 +189,7 @@ public static class MonolynGroup2Suits {
         int failures = 0;
 
         for (int s = 0; s < suits.Length; s++) {
-            string dest = System.IO.Path.Combine(root, "Cont", "Textures", "Anomaly", abns[s], "Monolyn", "Apparel");
+            string dest = System.IO.Path.Combine(root, "ArtSource", "Cont", "Textures", "Anomaly", abns[s], "Monolyn", "Apparel");
             Directory.CreateDirectory(dest);
             for (int d = 0; d < dirs.Length; d++) {
                 string dir = dirs[d];

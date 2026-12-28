@@ -338,7 +338,7 @@ public static class MihoGroupFArt {
         }
         int failures=0,outputs=0;
         for(Theme=0;Theme<3;Theme++) {
-            string dest=System.IO.Path.Combine(root,@"Cont\Textures\Anomaly",Sets[Theme],@"Miho\Apparel");Directory.CreateDirectory(dest);
+            string dest=System.IO.Path.Combine(root,@"ArtSource\Cont\Textures\Anomaly",Sets[Theme],@"Miho\Apparel");Directory.CreateDirectory(dest);
             foreach(string body in new[]{"Female","Thin"})foreach(string dir in new[]{"south","north","east"}) {
                 string name=Sets[Theme]+"Suit_"+body+"_"+dir+".png";
                 using(var b=Draw(dir,body=="Thin")) {
@@ -362,7 +362,7 @@ public static class MihoGroupFArt {
             string[] titles={"WARM HEARTED WOODSMAN / MOSS IRON HEART KNIGHT","FRAGMENT OF THE UNIVERSE / COSMIC CRYSTAL ARISTOCRAT","SCARECROW SEARCHING FOR WISDOM / CRIMSON HARVEST WITCH"};
             string[] labels={"Female S (PSD)","Female N (PSD)","Female E (PSD)","Thin E (PSD)","Standalone S unobstructed","Standalone N unobstructed","Standalone E unobstructed","270px Icon"};
             for(Theme=0;Theme<3;Theme++) {
-                int row=Theme*590;string dest=System.IO.Path.Combine(root,@"Cont\Textures\Anomaly",Sets[Theme],@"Miho\Apparel");
+                int row=Theme*590;string dest=System.IO.Path.Combine(root,@"ArtSource\Cont\Textures\Anomaly",Sets[Theme],@"Miho\Apparel");
                 g.DrawString(titles[Theme],title,brush,22,row+14);
                 for(int i=0;i<8;i++) {
                     int x=20+i*372,y=row+59;

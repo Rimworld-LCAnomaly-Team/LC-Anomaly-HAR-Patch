@@ -294,7 +294,7 @@ public static class MihoGroupBArt {
         using(var title=new Font("Arial",21,FontStyle.Bold))using(var label=new Font("Arial",12))using(var brush=new SolidBrush(Col("#F6EBF5"))) {
             g.Clear(Col("#211D29"));g.SmoothingMode=SmoothingMode.AntiAlias;g.InterpolationMode=InterpolationMode.HighQualityBicubic;g.PixelOffsetMode=PixelOffsetMode.HighQuality;
             for(Theme=0;Theme<3;Theme++) {
-                string dest=System.IO.Path.Combine(root,@"Cont\Textures\Anomaly\"+Sets[Theme]+@"\Miho\Apparel");Directory.CreateDirectory(dest);
+                string dest=System.IO.Path.Combine(root,@"ArtSource\Cont\Textures\Anomaly\"+Sets[Theme]+@"\Miho\Apparel");Directory.CreateDirectory(dest);
                 foreach(string body in new[]{"Female","Thin"})foreach(string dir in new[]{"south","north","east"}) {
                     string name=Sets[Theme]+"Suit_"+body+"_"+dir+".png";
                     using(var b=Draw(dir,body=="Thin")) {

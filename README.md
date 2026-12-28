@@ -10,22 +10,30 @@ RimWorld 1.7 的可选种族贴图包。安装后直接装备 LC Abnormalities �
 
 | 种族 | 专属体型 | 专属服装 | 专属饰品 | 上游依赖与适配边界 |
 | --- | --- | --- | --- | --- |
-| Monolyn | Thin | 62 套 | 薄暮、失乐园、标准训练及另 20 件 | 本机 1.7 版 3742031864 在全部 DLC 下能试穿，但有神名与音效诊断。禁用 Anomaly 时缺少 `EndlessPit` 等父定义，无法完成建图。移除全部 LC 模组后仍可复现父定义缺失 |
-| Miho | Female、Thin | 62 套 | 肉食提灯、薄暮、失乐园、标准训练及另 20 件 | 实验性支持。测试使用的本体 2816826107 仅声明支持到 1.6，需要 Royalty、Ideology、Biotech |
-| Kiiro | Female | 62 套 | 肉食提灯、薄暮、失乐园、标准训练 | 需要 Ancot Library |
-| Milira | Female | 62 套 | 薄暮、失乐园、标准训练 | 需要 Ancot Library、Royalty、Biotech |
+| Monolyn | Thin | 62 套 | 破晓、失乐园、教学用E.G.O及另 20 件 | 对工坊 3742031864 的两种计算井提供缺失父定义时的兼容处理。启用及禁用 Anomaly 均已验证建图、读档与换装 |
+| Miho | Female、Thin | 62 套 | 肉食提灯、破晓、失乐园、教学用E.G.O及另 20 件 | 实验性支持。测试使用的本体 2816826107 仅声明支持到 1.6，需要 Royalty、Ideology、Biotech |
+| Kiiro | Female | 62 套 | 肉食提灯、破晓、失乐园、教学用E.G.O | 需要 Ancot Library |
+| Milira | Female | 62 套 | 破晓、失乐园、教学用E.G.O | 需要 Ancot Library、Royalty、Biotech |
 
-四族各支持 62 套防具及薄暮、失乐园、标准训练三件饰品，Miho 和 Kiiro 另有肉食提灯饰品，Miho 和 Monolyn 各适配 20 件常规饰品，共 302 条种族装备对应关系。五种种族与体型组合使用 930 张防具贴图，另有 162 张饰品贴图，共 1,092 张。每件装备提供南、东、北三个方向，西向镜像东向。
+四族各支持 62 套防具及破晓、失乐园、教学用E.G.O三件饰品，Miho 和 Kiiro 另有肉食提灯饰品，Miho 和 Monolyn 各适配 20 件常规饰品，共 302 条种族装备对应关系。五种种族与体型组合使用 930 张防具贴图，另有 162 张饰品贴图，共 1,092 张。每件装备提供南、东、北三个方向，西向镜像东向。
 
-标准训练的黄白护具与碰撞测试徽章分别配有 15 张和 12 张三向图。徽章按头部饰品定位，Miho 两种体型共用一套徽章。
+教学用E.G.O的黄白护具与碰撞测试徽章分别配有 15 张和 12 张三向图。徽章按头部饰品定位，Miho 两种体型共用一套徽章。
 
-失乐园新增 15 张防具和 12 张背翼贴图。白翼位于员工左肩，能与右肩的薄暮同时佩戴。Miho Thin 单独绘制平直上衣，前后视图区分近腿与远腿，侧视图保留两条腿。更新时请同步更新 LC Anomaly Core 和 LC Abnormalities。
+失乐园新增 15 张防具和 12 张背翼贴图。白翼位于员工左肩，能与右肩的破晓同时佩戴。Miho Thin 单独绘制平直上衣，前后视图区分近腿与远腿，侧视图保留两条腿。更新时请同步更新 LC Anomaly Core 和 LC Abnormalities。
 
 银河之子、无名怪婴、雪橇鲁道夫和棘刺公交各有一套防具，四族共新增 60 张三向贴图。Miho 与 Monolyn 为这四件饰品各提供三向图，合计新增 24 张，仍由种族本身决定能否佩戴。Miho Thin 单独核对平直的胸口和裙摆下的分腿透视。
 
 白雪公主的苹果至樱下墓两批共有 17 套防具，本补丁覆盖其中全部 17 套，合计新增 255 张三向贴图。次元衍射变体没有对应防具，1.76兆赫仅有防具和饰品。两批的常规饰品沿用种族本身的佩戴规则。Miho 和 Monolyn 使用各自的眼位、耳位、胸口及袖口坐标，新增的 32 条饰品映射均设置 `allowWear=false`，仅替换穿戴图形。
 
 未找到匹配体型时，Monolyn 回退至 Thin，其余三族回退至 Female。专属穿戴许可仅对表内装备生效，其他物品沿用原有穿戴限制和绘制规则。Kiiro 与 Milira 的其余饰品仍受种族白名单限制。
+
+### 墨族计算井与饰品
+
+仅在启用了 Monolyn 且上游计算井仍依赖缺失的 `EndlessPit` 父定义时，补丁为 `MNWell3x3c` 和 `MNWell3x3cNew` 改用原版基础建筑和静态贴图。此时若 `Shard` 也缺失，两座井及配套建造器的建造配方各用 1 个高级零部件代替 1 个碎片，旧井的燃料和新井的维修材料一并替换。存在原父定义时沿用原有着色器、碎片和配方。补丁不创建同名 DLC 定义，也不改变其他物品或商人的材料。
+
+两种井的生成、贴图、配方、燃料或维修材料以及读档由 Core 的 `CalculationWellValidation.cs` 检查。四族实测中仍有上游的缺失 DLC 引用、音效和翻译诊断。通过换装和计算井检查仅说明这些功能可用。
+
+冰雪女皇决斗奖励遵守各族的穿戴限制。不能佩戴或已有互斥饰品时，奖励优先落在获奖者附近。若地面不可用，再尝试随身库存。自动测试还会向同一人发两次奖励，确认未替换首件且总数为两件。
 
 ## 旧测试存档迁移
 
@@ -57,7 +65,7 @@ $new = Join-Path $saves 'Colony-HAR.rws'
 
 防具沿用 `Apparel_<Set>Suit` 定义。贴图按 `Cont/Textures/Anomaly/<Set>/<Race>/Apparel/<Set>Suit_<Body>_<direction>.png` 命名，XML 的 `wornGraphicPath` 填到 `Anomaly/<Set>/<Race>/Apparel/<Set>Suit`。
 
-四族防具均使用 512 × 512 透明 PNG。每套的剪裁、配色和标志取自对应异想体和原作 E.G.O。例如，稻草人的「收获」用格纹、草束和补丁，幸灾乐祸的「凝视」用镜头、风箱和铆接甲片。同一套防具按种族调整衣长、袖型和装饰位置。Miho 的 Female 与 Thin 分别适配胸腰和腿部，背面共用相同的身体轮廓。
+四族防具均使用 512 × 512 透明 PNG。每套的剪裁、配色和标志取自对应异想体和原作 E.G.O。例如，稻草人的「猎头长耙」用格纹、草束和补丁，幸灾乐祸的「凝视」用镜头、风箱和铆接甲片。同一套防具按种族调整衣长、袖型和装饰位置。Miho 的 Female 与 Thin 分别适配胸腰和腿部，背面共用相同的身体轮廓。
 
 正面和背面分别叠合对应种族的原始身体，按领口、躯干和腰线校准衣身，再核对下摆与双腿的相对位置。单侧披风、袖爪、斜挎带和挂件不参与居中。领口被装饰遮挡时，可用领带或背部脊线辅助定位。检查正面胸甲时，先移开披风和弹带，逐行比较身体中线到两侧的距离，核对胸廓最宽处的高度及两侧收腰的弧线，再叠回装饰检查实穿效果。
 
@@ -74,9 +82,13 @@ $core = '../LC Anomaly Core'
 $test = Join-Path $core 'Tools/1.7/RuntimeSmokeTest.ps1'
 & $test -Suite Races -DlcProfile All -Language English
 & $test -Suite Ancot -DlcProfile WithoutAnomaly -Language English
+& $test -Suite Duel -DuelPair Mixed -DlcProfile WithoutAnomaly -Language English
+& $test -Suite Duel -DuelPair Restricted -DlcProfile WithoutAnomaly -Language English -WithCE
 ```
 
-四族测试为每种种族与体型组合各生成一名员工，核对 HAR 穿戴许可、实际穿戴、三向贴图及四向渲染。每轮应有 373 次换装、1,492 次方向渲染。保存后重新读取五名员工的肉食提灯装备，再重复换装。单独测试 Kiiro 与 Milira 时，每轮应有 125 次换装、500 次方向渲染。
+决斗测试在第 103 刻保存，重启后检查第 120、180 刻交锋以及两件决斗饰品的归属。默认两名人类各佩戴一件。`Mixed` 使用人类与 Milira，预期一件穿戴、一件落地。`Restricted` 使用 Kiiro 与 Milira，预期两件均落地。两种 HAR 组合需要 Ancot、Kiiro、Milira 和 HAR。`Ancot` 与 `Races` 另行检查重复发放不替换首件、无地图时禁穿物品由背包接收。
+
+四族测试为每种种族与体型组合各生成一名员工，核对 HAR 穿戴许可、实际穿戴、三向贴图及四向渲染。每轮应有 403 次换装、1,612 次方向渲染。保存后重新读取五名员工的肉食提灯装备，再重复换装。单独测试 Kiiro 与 Milira 时，每轮应有 137 次换装、548 次方向渲染。
 
 可将 `LC17_HAR_FRAMES` 设为独立输出目录进行目检。`LC17_HAR_RENDER_SIZE` 控制测试用正方形画面的边长，默认 256 像素，可选 64 至 4096 的整数。建议用 1024 检查描边和遮挡。日志中检查 `HAR WORN`、`HAR RESTORED` 与 `HAR PASS`。种族模组自身的红字和翻译诊断需要另行核对，换装通过不能证明整个第三方组合无错。
 

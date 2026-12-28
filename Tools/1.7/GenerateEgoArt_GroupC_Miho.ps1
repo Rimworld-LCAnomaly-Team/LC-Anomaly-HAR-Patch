@@ -285,7 +285,7 @@ public static class MihoGroupCArt {
             g.Clear(Col("#211D29"));g.InterpolationMode=InterpolationMode.HighQualityBicubic;g.PixelOffsetMode=PixelOffsetMode.HighQuality;
             for(Theme=0;Theme<Sets.Length;Theme++) {
                 int y=Theme*row;
-                string dest=System.IO.Path.Combine(root,@"Cont\Textures\Anomaly",Sets[Theme],@"Miho\Apparel");
+                string dest=System.IO.Path.Combine(root,@"ArtSource\Cont\Textures\Anomaly",Sets[Theme],@"Miho\Apparel");
                 g.DrawString(Sets[Theme]+"  /  GROUP C",title,brush,14,y+12);
                 for(int i=0;i<8;i++) {
                     int x=i*cell;
@@ -308,7 +308,7 @@ public static class MihoGroupCArt {
         if(String.IsNullOrEmpty(workshop))workshop=System.IO.Path.GetFullPath(System.IO.Path.Combine(root,@"..\..\..\..\workshop\content\294100\2816826107\Cont\Textures\Miho\Body"));
         int failures=0;
         for(Theme=0;Theme<Sets.Length;Theme++) {
-            string dest=System.IO.Path.Combine(root,@"Cont\Textures\Anomaly",Sets[Theme],@"Miho\Apparel");Directory.CreateDirectory(dest);
+            string dest=System.IO.Path.Combine(root,@"ArtSource\Cont\Textures\Anomaly",Sets[Theme],@"Miho\Apparel");Directory.CreateDirectory(dest);
             foreach(string body in new[]{"Female","Thin"})foreach(string dir in new[]{"south","north","east"}) {
                 string name=Sets[Theme]+"Suit_"+body+"_"+dir+".png";
                 using(var b=Draw(dir,body=="Thin")) {

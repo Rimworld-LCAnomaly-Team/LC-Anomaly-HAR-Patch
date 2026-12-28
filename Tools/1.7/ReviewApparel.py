@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw
 
 
 ROOT = Path(__file__).resolve().parents[2]
-TEXTURES = ROOT / "Cont/Textures"
+TEXTURES = ROOT / "ArtSource/Cont/Textures"
 DIRECTIONS = ("south", "east", "north")
 # Workshop path, body types, first and last covered row (inclusive).
 RACES = {

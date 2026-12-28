@@ -221,7 +221,7 @@ public static class MihoPenitenceArt {
         }return result;
     }
     public static void Run(string root,string review,string workshop) {
-        string dest=System.IO.Path.Combine(root,@"Cont\Textures\Anomaly\OneSin\Miho\Apparel");Directory.CreateDirectory(dest);
+        string dest=System.IO.Path.Combine(root,@"ArtSource\Cont\Textures\Anomaly\OneSin\Miho\Apparel");Directory.CreateDirectory(dest);
         if(String.IsNullOrEmpty(workshop))workshop=System.IO.Path.GetFullPath(System.IO.Path.Combine(root,@"..\..\..\..\workshop\content\294100\2816826107\Cont\Textures\Miho\Body"));
         // Require every real body and both true PSD layers before producing any outputs.
         foreach(string dir in new[]{"south","north","east"}) {

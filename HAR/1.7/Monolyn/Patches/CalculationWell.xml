@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Only this upstream revision's orphan wells. Do nothing if another mod
+       supplies their parent. Never create stand-ins named after DLC defs. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[@ParentName="EndlessPit" and (defName="MNWell3x3c" or defName="MNWell3x3cNew") and not(../ThingDef[@Name="EndlessPit"])]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAttributeSet">
+          <xpath>/Defs/ThingDef[@ParentName="EndlessPit" and (defName="MNWell3x3c" or defName="MNWell3x3cNew")]</xpath>
+          <attribute>ParentName</attribute>
+          <value>BuildingBase</value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/ThingDef[@ParentName="BuildingBase" and (defName="MNWell3x3c" or defName="MNWell3x3cNew")]</xpath>
+          <value>
+            <rotatable>false</rotatable>
+            <drawerType>RealtimeOnly</drawerType>
+            <passability>Impassable</passability>
+            <altitudeLayer>FloorEmplacement</altitudeLayer>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName="MNWell3x3c" or defName="MNWell3x3cNew"]/graphicData[shaderType="EndlessPit"]</xpath>
+          <value>
+            <graphicData>
+              <texPath>Things/Building/CalculationWell/Well/CalculationWell_Small</texPath>
+              <graphicClass>Graphic_Single</graphicClass>
+              <shaderType>Cutout</shaderType>
+              <drawSize>(3,3)</drawSize>
+            </graphicData>
+          </value>
+          <success>Always</success>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThingDef[defName="Shard"]</xpath>
+          <nomatch Class="PatchOperationSequence">
+            <operations>
+              <li Class="PatchOperationReplace">
+                <xpath>/Defs/ThingDef[defName="MNWell3x3c" or defName="MNWell3x3cNew" or defName="MNWellBuilder"]/costList/Shard[text()="1"]</xpath>
+                <value><ComponentSpacer>1</ComponentSpacer></value>
+                <success>Always</success>
+              </li>
+              <li Class="PatchOperationReplace">
+                <xpath>/Defs/ThingDef[defName="MNWell3x3c"]/comps/li/fuelFilter/thingDefs/li[text()="Shard"]</xpath>
+                <value><li>ComponentSpacer</li></value>
+                <success>Always</success>
+              </li>
+              <li Class="PatchOperationReplace">
+                <xpath>/Defs/ThingDef[defName="MNWell3x3cNew"]/comps/li/component[text()="Shard"]</xpath>
+                <value><component>ComponentSpacer</component></value>
+                <success>Always</success>
+              </li>
+            </operations>
+          </nomatch>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

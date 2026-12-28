@@ -65,11 +65,31 @@ for ($i = 0; $i -lt $oldNames.Count; $i++) {
 }
 
 # Neither current shared suits nor similarly named items from other mods should be rewritten.
+$definitions = Join-Path $PSScriptRoot '../../../LC Abnormalities/1.7/Defs'
+$shared = @(foreach ($file in Get-ChildItem -LiteralPath $definitions -Filter '*.xml' -File -Recurse) {
+    $xml = [xml]::new()
+    $xml.XmlResolver = $null
+    $xml.Load($file.FullName)
+    foreach ($item in $xml.SelectNodes('/Defs/ThingDef/defName')) {
+        if ($item.InnerText -cmatch '^Apparel_\w+Suit$') { $item.InnerText }
+    }
+})
+if (!$shared.Count -or ($shared | Sort-Object -Unique -CaseSensitive).Count -ne $shared.Count) {
+    throw 'Expected a unique list of shared E.G.O suits from LC Abnormalities.'
+}
+$sampleCount = 0
 $unrelated = foreach ($race in 'Kiiro','Milira') {
     $file = Join-Path $PSScriptRoot "../../HAR/1.7/$race/Defs/RaceApparelGraphics_$race.xml"
     $routes = [xml](Get-Content -LiteralPath $file -Raw)
-    foreach ($entry in $routes.SelectNodes('//apparelDefName[starts-with(., "Apparel_")]')) {
-        $name = $entry.InnerText
+    $mappedSuits = @($routes.SelectNodes('//apparelDefName[starts-with(., "Apparel_")]') | ForEach-Object { $_.InnerText })
+    $diff = Compare-Object -ReferenceObject $shared -DifferenceObject $mappedSuits -CaseSensitive
+    if ($diff) { throw "Unexpected $race suit mappings: $($diff.InputObject -join ', ')" }
+    $retired = @($oldNames | Where-Object { $_ -clike "Apparel_*Suit_$race" })
+    if ($retired.Count -ne 1 -or ($retired[0] -creplace "_$race$",'') -cnotin $shared) {
+        throw "Missing historical $race suit in the shared collection."
+    }
+    $sampleCount += 2 * ($shared.Count - $retired.Count)
+    foreach ($name in $mappedSuits) {
         if ("${name}_$race" -cin $oldNames) { continue }
         "<li><def>$name</def><id>${name}777</id><target>Thing_${name}777</target></li>"
         "<li><def>${name}_$race</def><id>${name}_${race}888</id><target>Thing_${name}_${race}888</target></li>"
@@ -77,8 +97,8 @@ $unrelated = foreach ($race in 'Kiiro','Milira') {
 }
 $current = Join-Path $out 'Current.rws'
 "<savegame><meta><gameVersion>1.7.0</gameVersion></meta><game>$unrelated</game></savegame>" | Set-Content -LiteralPath $current
-if ($unrelated.Count -ne 84 -or (& $convert -InputPath $current).Changed) {
-    throw 'The 42 new garment routes must not expand legacy migration.'
+if ($unrelated.Count -ne $sampleCount -or (& $convert -InputPath $current).Changed) {
+    throw "Expected $sampleCount unchanged current and unrelated samples."
 }
 
 # Separate XML-only fixture. Stockpiled items live in map.things. Caravan pawns are references
@@ -221,6 +241,7 @@ if ((Get-FileHash -LiteralPath $base).Hash -ne $baseHash -or (Get-FileHash -Lite
 [pscustomobject]@{
     Result = 'LC17 HAR migration PASS'
     Retired = 25
+    CurrentSamples = $sampleCount
     StockpileAndCaravan = 'XML PASS'
     Worn = $worn
     BenchId = $benchID

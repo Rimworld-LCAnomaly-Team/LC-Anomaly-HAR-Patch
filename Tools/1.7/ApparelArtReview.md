@@ -4,7 +4,7 @@
 
 ## 1. 先建立可重现的参照
 
-1. 从 `HAR/1.7/<Race>/Defs/RaceApparelGraphics_<Race>.xml` 读取 `wornGraphicPath`。源文件为 `Cont/Textures/<wornGraphicPath>_<Body>_<direction>.png`，512 × 512 透明 PNG。南为正面，东为朝右侧面，北为背面，西向在游戏中镜像东向。饰品另查锚点、遮挡和应当隐藏的方向。
+1. 从 `HAR/1.7/<Race>/Defs/RaceApparelGraphics_<Race>.xml` 读取 `wornGraphicPath`。源文件为 `ArtSource/Cont/Textures/<wornGraphicPath>_<Body>_<direction>.png`，512 × 512 透明 PNG。南为正面，东为朝右侧面，北为背面，西向在游戏中镜像东向。饰品另查锚点、遮挡和应当隐藏的方向。修改原稿后按仓库 `AGENTS.md` 重建运行 PNG 和索引。
 2. 使用实际加载的同种族、同体型、同方向原身体和至少一件同体型原族常服。Miho 的 Female、Thin 独立检查。记录上游版本或文件摘要。上游若改变画布、身体偏移、体型或引用路径，先更新参照与检查范围。
 3. 在相同的画布原点、缩放和朝向上叠图。应先叠合再裁取局部，禁止把每张图分别按不透明外框裁切后居中。备份待改 PNG，保存修改前后的同尺度对照。正式贴图直接维护，旧生成脚本只能指向独立目录。
 
@@ -17,9 +17,11 @@ $out = Join-Path ([IO.Path]::GetTempPath()) ("LC-HAR-" + [guid]::NewGuid())
 python ./Tools/1.7/ReviewApparel.py --out $out
 ```
 
-检查所有已映射防具，核对缺图、尺寸、透明通道和覆盖，生成逐图 CSV 与分种族体型的三向叠图。青线为原身体逐行外缘，红虚线为正背参考轴，红色实块为检查区露底。当前为四族、五个体型组合、每组合 61 套，共 915 张防具。核对实际数量，避免整套映射缺失却只检查到剩余文件。
+检查所有已映射防具，核对缺图、尺寸、透明通道和覆盖，生成逐图 CSV 与分种族体型的三向叠图。青线为原身体逐行外缘，红虚线为正背参考轴，红色实块为检查区露底。当前为四族、五个体型组合、每组合 62 套，共 930 张防具。核对实际数量，避免整套映射缺失却只检查到剩余文件。
 
-碧蓝新星至白夜的 31 套防具在相邻 LC Abnormalities 仓库保留分体型的三向源稿。改图时同步维护源稿和成品。按该仓库的 `EGO_TAILORING.md` 先在新目录导出、比对，再更新运行文件。旧的多族混排图只留作制作记录。
+粉红军备和大坏狼的 Miho 两体型，以及溶解之爱、绝望骑士和贪婪女王的 Miho Thin 东向，使用相邻 LC Abnormalities 的 `Tools/1.7/TailorClassic.py` 和 `Source/Art/Classic`、`Source/Art/Archive`。先用 `--out` 单独导出。重点核对东向前襟在右侧，Thin 上胸平直，腰下没有硬三角。对照改动前的同一原稿，逐像素验证 `y ≥ 370` 的腿靴没有偏移。`BuildTextures.py --check` 另检查四族所有装备及饰品的东、南、北路径和回退体型。
+
+碧蓝新星至教学兔兔的 32 套防具在相邻 LC Abnormalities 仓库保留分体型的三向源稿。改图时同步维护源稿和成品。按该仓库的 `EGO_TAILORING.md` 先在新目录导出、比对，再更新运行文件。旧的多族混排图只留作制作记录。
 
 | 种族 | 体型 | 身体来源，工坊项目号与目录 | 躯干检查行，含首尾 |
 | --- | --- | --- | --- |
