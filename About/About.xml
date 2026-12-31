@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>LC Anomaly HAR Patch</name>
+  <modVersion>2026.12.31</modVersion>
   <author>DarthCY</author>
   <packageId>DarthCY.LC.HAR.Patch</packageId>
   <supportedVersions>
